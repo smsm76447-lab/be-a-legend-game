@@ -1,21 +1,3280 @@
-<!doctype html>
-<html lang="ar" dir="rtl" class="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>كن أسطورة</title>
-    <meta name="description" content="محاكي مسيرة لاعب كرة القدم من سن 17 إلى 35 عامًا عبر الدرجات المحلية والدوري الممتاز وأفريقيا والمنتخب وما بعد الاعتزال." />
-    <meta property="og:title" content="كن أسطورة" />
-    <meta property="og:description" content="محاكي مسيرة لاعب كرة القدم من سن 17 إلى 35 عامًا عبر الدرجات المحلية والدوري الممتاز وأفريقيا والمنتخب وما بعد الاعتزال." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  </head>
-  <body class="bg-[#070b14] text-slate-50 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>كن أسطورة</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --card: #0f172a;
+    --card-2: #17223b;
+    --accent: #10b981;
+    --gold: #f59e0b;
+    --blue: #06b6d4;
+    --purple: #a855f7;
+    --danger: #f43f5e;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: rgba(148, 163, 184, 0.16);
+  }
+  * {
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 15% 5%, rgba(6, 182, 212, 0.18), transparent 42%),
+      radial-gradient(circle at 85% 10%, rgba(245, 158, 11, 0.15), transparent 45%),
+      radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.12), transparent 50%),
+      var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+  }
+  .screen {
+    width: 100%;
+    max-width: 444px;
+    background: linear-gradient(180deg, #111b33 0%, var(--card) 100%);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.58);
+    align-self: center;
+  }
+  .hub-shell {
+    width: 100%;
+    max-width: 444px;
+    min-height: calc(100vh - 24px);
+    background: linear-gradient(180deg, #0e172a 0%, var(--card) 100%);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.58);
+  }
+  .center {
+    text-align: center;
+  }
+  .title {
+    margin: 0 0 22px;
+    font-size: 33px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+  .section-title {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .subtitle {
+    margin: 0 0 18px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card-2);
+    color: var(--text);
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .actions {
+    display: grid;
+    gap: 12px;
+  }
+  button {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.2s ease;
+  }
+  button:active {
+    transform: scale(0.98);
+  }
+  button:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+  .btn-continue {
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    color: #04151c;
+  }
+  .btn-new {
+    background: var(--card-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-back {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #090d16;
+  }
+  .btn-purple {
+    background: linear-gradient(135deg, #c084fc, #a855f7);
+    color: #090d16;
+  }
+  .btn-blue {
+    background: linear-gradient(135deg, #38bdf8, #06b6d4);
+    color: #090d16;
+  }
+  .btn-danger {
+    background: rgba(244, 63, 94, 0.18);
+    color: #fda4af;
+    border: 1px solid rgba(244, 63, 94, 0.45);
+  }
+  .save-note {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    min-height: 18px;
+  }
 
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 14px;
+    background: linear-gradient(90deg, #132038, #1b2845);
+    border-bottom: 1px solid var(--border);
+    gap: 8px;
+  }
+  .top-player {
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .top-sub {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .main-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding: 8px 10px;
+    background: #080d19;
+    border-bottom: 1px solid var(--border);
+  }
+  .main-tab-btn {
+    position: relative;
+    padding: 8px 4px;
+    font-size: 11px;
+    background: var(--card);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+  }
+  .main-tab-btn.active {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #090d16;
+    border-color: var(--gold);
+  }
+  .main-tab-btn.post-retire-highlight {
+    border-color: rgba(245, 158, 11, 0.65);
+    color: #fbbf24;
+  }
+  .main-tab-btn.post-retire-highlight.active {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #090d16;
+  }
+  .tab-red-dot {
+    background: var(--danger);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 900;
+    min-width: 17px;
+    height: 17px;
+    border-radius: 99px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+  }
+  .red-badge {
+    background: rgba(244, 63, 94, 0.18);
+    border: 1px solid rgba(244, 63, 94, 0.55);
+    color: #fda4af;
+    font-size: 10.5px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 99px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .red-badge::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--danger);
+    display: inline-block;
+  }
+
+  .hub-content {
+    padding: 14px;
+    flex: 1;
+    overflow-y: auto;
+  }
+  .award-toast {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(6, 182, 212, 0.18));
+    border: 1px solid rgba(251, 191, 36, 0.65);
+    color: #fef08a;
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .sub-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .sub-tab-btn {
+    width: auto;
+    flex: 1 1 auto;
+    padding: 8px 10px;
+    font-size: 12px;
+    background: var(--card-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .sub-tab-btn.active {
+    background: rgba(6, 182, 212, 0.22);
+    color: #fff;
+    border-color: var(--blue);
+  }
+  .panel-card {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .news-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .news-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .news-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #fbbf24;
+    margin-bottom: 4px;
+  }
+  .news-body {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .ratio-box {
+    margin-bottom: 12px;
+  }
+  .ratio-box:last-child {
+    margin-bottom: 0;
+  }
+  .ratio-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .bar-track {
+    height: 9px;
+    background: #080d18;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 99px;
+  }
+  .xp-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  .player-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .kit-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #fbbf24, #d97706);
+    color: #090d16;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .kit-badge span:first-child {
+    font-size: 17px;
+    line-height: 1;
+  }
+  .kit-badge span:last-child {
+    font-size: 10px;
+    margin-top: 2px;
+  }
+  .attr-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .attr-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+  }
+  .attr-val {
+    font-weight: 900;
+    color: var(--accent);
+    font-size: 14px;
+  }
+  .btn-xp-plus {
+    width: auto;
+    padding: 5px 9px;
+    font-size: 11px;
+    background: #fbbf24;
+    color: #090d16;
+    border-radius: 8px;
+  }
+
+  .table-wrap {
+    max-height: 320px;
+    overflow-y: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  th, td {
+    padding: 8px 5px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  td:nth-child(2), th:nth-child(2) {
+    text-align: right;
+  }
+  .me-row {
+    background: rgba(16, 185, 129, 0.14);
+    color: var(--accent);
+    font-weight: 900;
+  }
+  .promo-row td:first-child {
+    color: #fbbf24;
+    font-weight: 900;
+  }
+  .fixture-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12.5px;
+    gap: 6px;
+  }
+  .fixture-row:last-child {
+    border-bottom: none;
+  }
+  .pill {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 99px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: #fbbf24;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .match-banner {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .prep-box {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .prep-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #fbbf24;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .reward-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 11px;
+    text-align: center;
+  }
+  .reward-chip {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 4px;
+    font-weight: 700;
+  }
+  .result-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.5;
+  }
+  .res-win {
+    border-color: rgba(16, 185, 129, 0.55);
+    background: rgba(16, 185, 129, 0.14);
+    color: #6ee7b7;
+  }
+  .res-draw {
+    border-color: rgba(251, 191, 36, 0.55);
+    background: rgba(251, 191, 36, 0.14);
+    color: #fde68a;
+  }
+  .res-loss {
+    border-color: rgba(244, 63, 94, 0.55);
+    background: rgba(244, 63, 94, 0.14);
+    color: #fda4af;
+  }
+
+  .msg-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .msg-card.unread-msg {
+    border-color: rgba(244, 63, 94, 0.55);
+  }
+  .msg-card:last-child {
+    margin-bottom: 0;
+  }
+  .msg-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .msg-sender {
+    font-size: 13px;
+    font-weight: 800;
+    color: #fbbf24;
+  }
+  .msg-text {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .msg-actions {
+    display: grid;
+    gap: 8px;
+  }
+
+  .hashtag-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(6, 182, 212, 0.16);
+    border: 1px solid rgba(6, 182, 212, 0.35);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+  .hashtag-tag {
+    font-weight: 900;
+    color: #67e8f9;
+    font-size: 14px;
+  }
+  .preset-post-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .preset-post-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .preset-post-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .post-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .post-card:last-child {
+    margin-bottom: 0;
+  }
+  .post-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .post-body {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .post-stats {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .comment-box {
+    background: var(--card-2);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: var(--muted);
+    display: grid;
+    gap: 4px;
+  }
+
+  .life-stats-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .life-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .life-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .life-title {
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .life-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .career-kpis {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .kpi-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+  }
+  .kpi-num {
+    font-size: 17px;
+    font-weight: 900;
+    color: #fbbf24;
+  }
+  .kpi-lbl {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .milestone-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .milestone-card:last-child {
+    margin-bottom: 0;
+  }
+  .club-history-row {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .club-history-row:last-child {
+    margin-bottom: 0;
+  }
+  .retired-banner {
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    color: #fde68a;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .hidden {
+    display: none !important;
+  }
+</style>
+</head>
+<body>
+
+  <!-- واجهة البداية -->
+  <main class="screen center" id="startInterface">
+    <h1 class="title">كن أسطورة</h1>
+
+    <div class="actions">
+      <button id="btnContinueCareer" type="button" class="btn-continue" onclick="continueCareer()">
+        تكميل المسيرة
+      </button>
+      <button id="btnNewCareer" type="button" class="btn-new" onclick="openSetupScreen()">
+        بدء مسيرة جديدة
+      </button>
+    </div>
+
+    <div class="save-note" id="saveStatusText"></div>
+  </main>
+
+  <!-- إعداد النجم -->
+  <section class="screen hidden" id="setupInterface">
+    <h2 class="section-title">صناعة النجم</h2>
+    <p class="subtitle">تبدأ من سن 17 عامًا حتى 35 عامًا عبر الدرجات وصولًا للدوري الممتاز وأفريقيا والمنتخب</p>
+
+    <label for="inputPlayerName">اسم اللاعب</label>
+    <input id="inputPlayerName" type="text" placeholder="اكتب اسم النجم..." value="نجم المستقبل" />
+
+    <div class="grid-2">
+      <div>
+        <label for="inputPlayerPos">المركز (جميع المراكز متاحة)</label>
+        <select id="inputPlayerPos" onchange="syncSuggestedNumber()">
+          <option value="ST">مهاجم صريح (ST)</option>
+          <option value="CF">مهاجم ثاني (CF)</option>
+          <option value="LW">جناح أيسر (LW)</option>
+          <option value="RW">جناح أيمن (RW)</option>
+          <option value="CAM">صانع لعب (CAM)</option>
+          <option value="CM">خط وسط (CM)</option>
+          <option value="CDM">وسط مدافع (CDM)</option>
+          <option value="LB">ظهير أيسر (LB)</option>
+          <option value="RB">ظهير أيمن (RB)</option>
+          <option value="CB">قلب دفاع (CB)</option>
+          <option value="GK">حارس مرمى (GK)</option>
+        </select>
+      </div>
+      <div>
+        <label for="inputJerseyNum">رقم التيشيرت</label>
+        <input id="inputJerseyNum" type="number" min="1" max="99" value="9" />
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-continue" onclick="confirmNewPlayer()">
+        دخول الملعب (العمر 17)
+      </button>
+      <button type="button" class="btn-back" onclick="backToStart()">
+        رجوع للواجهة الرئيسية
+      </button>
+    </div>
+  </section>
+
+  <!-- الأقسام الرئيسية للمسيرة -->
+  <div class="hub-shell hidden" id="careerHub">
+    <header class="topbar">
+      <div>
+        <div class="top-player" id="hubPlayerHeader">اللاعب (#9) • 17 سنة</div>
+        <div class="top-sub" id="hubClubHeader">الدرجة الرابعة • م1 • ج1/26</div>
+      </div>
+      <div style="text-align:left;">
+        <div style="font-size:12px; font-weight:900; color:var(--accent);" id="hubCashTop">$2,000</div>
+        <div style="font-size:10.5px; color:#fbbf24;" id="hubMarketTop">قيمة: $15,000</div>
+        <button type="button" class="btn-back" style="width:auto; padding:3px 8px; font-size:11px; margin-top:2px;" onclick="backToStart()">
+          القائمة
+        </button>
+      </div>
+    </header>
+
+    <nav class="main-tabs">
+      <button id="mainTab-championships" type="button" class="main-tab-btn active" onclick="switchMainSection('championships')">
+        🏆 البطولات
+      </button>
+      <button id="mainTab-player" type="button" class="main-tab-btn" onclick="switchMainSection('player')">
+        🏃 اللاعب
+      </button>
+      <button id="mainTab-transfers" type="button" class="main-tab-btn" onclick="switchMainSection('transfers')">
+        💼 الانتقالات والرعاية
+      </button>
+      <button id="mainTab-messages" type="button" class="main-tab-btn" onclick="switchMainSection('messages')">
+        <span>✉️ الرسائل</span>
+        <span id="msgTabBadge" class="tab-red-dot">1</span>
+      </button>
+      <button id="mainTab-awards" type="button" class="main-tab-btn" onclick="switchMainSection('awards')">
+        🏅 الجوائز
+      </button>
+      <button id="mainTab-career" type="button" class="main-tab-btn" onclick="switchMainSection('career')">
+        🛤️ مسيرتي
+      </button>
+      <button id="mainTab-seasons" type="button" class="main-tab-btn" onclick="switchMainSection('seasons')">
+        📅 المواسم
+      </button>
+      <button id="mainTab-life" type="button" class="main-tab-btn" onclick="switchMainSection('life')">
+        🏡 حياتي
+      </button>
+      <button id="mainTab-social" type="button" class="main-tab-btn" style="grid-column: span 2;" onclick="switchMainSection('social')">
+        📱 السوشيال
+      </button>
+      <button id="mainTab-news" type="button" class="main-tab-btn" style="grid-column: span 2;" onclick="switchMainSection('news')">
+        📰 الأخبار
+      </button>
+      <button id="mainTab-postRetire" type="button" class="main-tab-btn post-retire-highlight hidden" style="grid-column: span 4;" onclick="switchMainSection('postRetire')">
+        👔 ما بعد الاعتزال (التدريب، إدارة النادي، التعاقدات العالمية)
+      </button>
+    </nav>
+
+    <div class="hub-content">
+      <div id="awardNotificationBox" class="award-toast hidden">
+        <span id="awardNotificationText"></span>
+        <button type="button" class="btn-gold" style="width:auto; padding:4px 9px; font-size:11px;" onclick="dismissAwardNotification()">إغلاق</button>
+      </div>
+
+      <div id="retiredBannerBox" class="retired-banner hidden">
+        🏁 أعلنت الاعتزال كلاعب وبدأت مرحلة «ما بعد الاعتزال»! يمكنك الآن تدريب الفرق أو إدارة نادي من الصفر والتعاقد مع نجوم ومدربين عالميين ولعب المباريات في قسم «ما بعد الاعتزال».
+      </div>
+
+      <!-- قسم البطولات -->
+      <section id="sec-championships">
+        <div class="match-banner">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="pill" id="champTierPill">الدرجة الرابعة (14 فريقًا)</span>
+            <span style="font-size:12px; font-weight:800; color:#fbbf24;" id="champRoundPill">الجولة 1 من 26</span>
+          </div>
+          <div style="font-size:14px; font-weight:800; margin-bottom:8px;" id="champNextMatchTxt">المباراة القادمة</div>
+
+          <div class="prep-box">
+            <div class="prep-title">
+              <span>تجهيز قبل المباراة (اختر واحدًا)</span>
+              <span id="prepStatusLabel" style="color:var(--accent);">لم يُفعّل بعد</span>
+            </div>
+            <div class="grid-2" style="gap:8px;">
+              <button id="btnPrepTrain" type="button" class="btn-blue" onclick="selectMatchPrep('train')">
+                🏋️ تدريب (100%)
+              </button>
+              <button id="btnPrepRest" type="button" class="btn-purple" onclick="selectMatchPrep('rest')">
+                🛌 راحة (100%)
+              </button>
+            </div>
+          </div>
+
+          <button id="btnPlayRound" type="button" class="btn-continue" onclick="playNextLeagueRound()">
+            ⚽ لعب الجولة القادمة
+          </button>
+
+          <div class="reward-strip" id="rewardStripBox">
+            <div class="reward-chip" style="color:var(--accent);">فوز: +$500</div>
+            <div class="reward-chip" style="color:#fbbf24;">تعادل: +$200</div>
+            <div class="reward-chip" style="color:#fda4af;">خسارة: +$100</div>
+          </div>
+
+          <div id="champLastResultTxt" class="result-box">لم تُلعب أي جولة بعد — اضغط "لعب الجولة القادمة" لبدء المنافسة.</div>
+        </div>
+
+        <div class="sub-tabs" id="champSubTabs">
+          <button type="button" class="sub-tab-btn active" onclick="switchChampSub('calendar', this)">تقويم المنافسات</button>
+          <button type="button" class="sub-tab-btn" onclick="switchChampSub('league', this)">الدوري</button>
+          <button type="button" class="sub-tab-btn" onclick="switchChampSub('scorers', this)">الهدافين</button>
+          <button type="button" class="sub-tab-btn" onclick="switchChampSub('cup', this)">الكأس</button>
+          <button type="button" id="subTabAfricaBtn" class="sub-tab-btn" onclick="switchChampSub('africa', this)">أفريقيا</button>
+          <button type="button" class="sub-tab-btn" onclick="switchChampSub('national', this)">المنتخب</button>
+        </div>
+
+        <div class="panel-card" id="champContentBox"></div>
+      </section>
+
+      <!-- قسم اللاعب -->
+      <section id="sec-player" class="hidden">
+        <div class="xp-banner">
+          <div>
+            <div style="font-size:13px; font-weight:900; color:#fbbf24;">⚡ نقاط XP لتطوير القوة</div>
+            <div style="font-size:11px; color:var(--muted);">+1 XP بعد كل مباراة (+1 إضافي عند الفوز)</div>
+          </div>
+          <span class="pill" id="playerXpCountPill" style="font-size:13px;">0 XP</span>
+        </div>
+
+        <div class="panel-card">
+          <h3 style="margin:0 0 12px; font-size:15px; color:#fbbf24;">حالة اللاعب ونسب الثقة</h3>
+
+          <div class="ratio-box">
+            <div class="ratio-head">
+              <span>اللياقة</span>
+              <span id="ratioFitnessTxt" style="color:var(--accent);">85%</span>
+            </div>
+            <div class="bar-track">
+              <div id="ratioFitnessBar" class="bar-fill" style="width:85%; background:var(--accent);"></div>
+            </div>
+          </div>
+
+          <div class="ratio-box">
+            <div class="ratio-head">
+              <span>ثقة المدرب</span>
+              <span id="ratioCoachTxt" style="color:#38bdf8;">75%</span>
+            </div>
+            <div class="bar-track">
+              <div id="ratioCoachBar" class="bar-fill" style="width:75%; background:#38bdf8;"></div>
+            </div>
+          </div>
+
+          <div class="ratio-box">
+            <div class="ratio-head">
+              <span>ثقة الجمهور</span>
+              <span id="ratioFansTxt" style="color:#c084fc;">78%</span>
+            </div>
+            <div class="bar-track">
+              <div id="ratioFansBar" class="bar-fill" style="width:78%; background:#c084fc;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="player-card-header">
+            <div>
+              <div style="font-size:11px; color:var(--muted);">بطاقة اللاعب والقيمة التسويقية</div>
+              <div style="font-size:18px; font-weight:900; margin-top:2px;" id="cardPlayerName">نجم المستقبل</div>
+              <div style="font-size:12px; color:var(--accent); margin-top:2px;" id="cardPlayerMeta">مهاجم صريح (ST) • 17 سنة</div>
+              <div style="font-size:12px; color:#fbbf24; font-weight:800; margin-top:2px;" id="cardMarketValueTxt">القيمة التسويقية: $15,000</div>
+            </div>
+            <div class="kit-badge">
+              <span id="cardJerseyNum">#9</span>
+              <span>تيشيرت</span>
+            </div>
+          </div>
+
+          <div class="attr-grid" id="playerAttributesGrid"></div>
+        </div>
+      </section>
+
+      <!-- قسم الانتقالات والرعاية -->
+      <section id="sec-transfers" class="hidden">
+        <div class="panel-card" id="transfersAndSponsorBox"></div>
+      </section>
+
+      <!-- قسم الرسائل -->
+      <section id="sec-messages" class="hidden">
+        <div class="panel-card" id="messagesBox"></div>
+      </section>
+
+      <!-- قسم الجوائز -->
+      <section id="sec-awards" class="hidden">
+        <div class="panel-card" id="awardsSectionBox"></div>
+      </section>
+
+      <!-- قسم المواسم والأندية -->
+      <section id="sec-seasons" class="hidden">
+        <div class="panel-card" id="seasonsAndClubsBox"></div>
+      </section>
+
+      <!-- قسم الأخبار -->
+      <section id="sec-news" class="hidden">
+        <div class="sub-tabs" id="newsSubTabs">
+          <button type="button" class="sub-tab-btn active" onclick="switchNewsSub('me', this)">أخبار عني</button>
+          <button type="button" class="sub-tab-btn" onclick="switchNewsSub('team', this)">فريقي</button>
+          <button type="button" class="sub-tab-btn" onclick="switchNewsSub('transfers', this)">الانتقالات</button>
+          <button type="button" class="sub-tab-btn" onclick="switchNewsSub('league', this)">الدوري</button>
+        </div>
+
+        <div class="panel-card" id="newsContentBox"></div>
+      </section>
+
+      <!-- قسم السوشيال ميديا -->
+      <section id="sec-social" class="hidden">
+        <div class="panel-card">
+          <div class="hashtag-banner">
+            <span class="hashtag-tag" id="socialHashtag">#نجم_المستقبل</span>
+            <span class="pill" id="socialFollowersPill">12,500 متابع</span>
+          </div>
+
+          <div class="preset-post-box">
+            <div style="font-size:12px; font-weight:800; color:#fbbf24; margin-bottom:6px;">
+              منشوراتك الجاهزة (اختر واحدًا للنشر):
+            </div>
+            <div id="presetPostsList"></div>
+          </div>
+
+          <label for="socialPostInput">نص المنشور (يمكنك التعديل أو النشر مباشرة)</label>
+          <textarea id="socialPostInput" rows="2" placeholder="اختر منشورًا من الأعلى أو اكتب رسالتك للجماهير..."></textarea>
+          <button type="button" class="btn-continue" onclick="publishSocialPost()">
+            نشر البوست ورفع التفاعل مع المتابعين
+          </button>
+        </div>
+
+        <div class="panel-card" id="socialFeedBox"></div>
+      </section>
+
+      <!-- قسم حياتي -->
+      <section id="sec-life" class="hidden">
+        <div class="panel-card">
+          <div class="life-stats-bar">
+            <span style="color:var(--accent);">الرصيد: $<span id="lifeCashVal">2000</span></span>
+            <span style="color:#fbbf24;">الشعبية: <span id="lifePopularityVal">150</span></span>
+            <span style="color:#67e8f9;">المتابعون: <span id="lifeFollowersVal">12500</span></span>
+          </div>
+          <div id="lifeShopList"></div>
+        </div>
+      </section>
+
+      <!-- قسم مسيرتي -->
+      <section id="sec-career" class="hidden">
+        <div class="panel-card" id="careerOverviewBox"></div>
+      </section>
+
+      <!-- قسم ما بعد الاعتزال -->
+      <section id="sec-postRetire" class="hidden">
+        <div class="panel-card" id="postRetirementBox"></div>
+      </section>
+    </div>
+  </div>
+
+<script>
+  const SAVE_KEY = "be_a_legend_career_v20";
+  const MIN_AGE = 17;
+  const MAX_AGE = 35;
+
+  const POS_CONFIG = {
+    ST: { label: "مهاجم صريح (ST)", num: 9 },
+    CF: { label: "مهاجم ثاني (CF)", num: 11 },
+    LW: { label: "جناح أيسر (LW)", num: 7 },
+    RW: { label: "جناح أيمن (RW)", num: 17 },
+    CAM: { label: "صانع لعب (CAM)", num: 10 },
+    CM: { label: "خط وسط (CM)", num: 8 },
+    CDM: { label: "وسط مدافع (CDM)", num: 6 },
+    LB: { label: "ظهير أيسر (LB)", num: 3 },
+    RB: { label: "ظهير أيمن (RB)", num: 2 },
+    CB: { label: "قلب دفاع (CB)", num: 4 },
+    GK: { label: "حارس مرمى (GK)", num: 1 }
+  };
+
+  const DIVISIONS = [
+    {
+      name: "الدرجة الرابعة",
+      sponsorValue: 1800,
+      baseWeeklySalary: 200,
+      baseMarketValue: 15000,
+      teams: [
+        "فريقي", "مركز شباب بلقاس", "نادي بيلا", "مركز شباب قلين", "نادي دسوق",
+        "مركز شباب سيدي سالم", "نادي فوة", "مركز شباب مطوبس", "نادي الرياض", "مركز شباب كفر الشيخ",
+        "نادي سيدي غازي", "مركز شباب برج البرلس", "نادي الحامول الرياضي", "مركز شباب منية المرشد"
+      ]
+    },
+    {
+      name: "الدرجة الثالثة",
+      sponsorValue: 3600,
+      baseWeeklySalary: 450,
+      baseMarketValue: 45000,
+      teams: [
+        "فريقي", "بلدية المحلة", "ألعاب دمنهور", "الأوليمبي", "أبو قير للأسمدة",
+        "سبورتنج", "المنصورة", "غزل دمياط", "الزرقا", "مالية كفر الزيات",
+        "شربين", "دكرنس", "بني عبيد", "كفر الشيخ"
+      ]
+    },
+    {
+      name: "الدرجة الثانية",
+      sponsorValue: 6500,
+      baseWeeklySalary: 950,
+      baseMarketValue: 120000,
+      teams: [
+        "فريقي", "حرس الحدود", "وادي دجلة", "بتروجيت", "طنطا",
+        "السكة الحديد", "راية", "لافيينا", "الترسانة", "القناة",
+        "أسمنت أسيوط", "ديروط", "المنيا", "بترول أسيوط"
+      ]
+    },
+    {
+      name: "الدرجة الأولى",
+      sponsorValue: 11000,
+      baseWeeklySalary: 2000,
+      baseMarketValue: 320000,
+      teams: [
+        "فريقي", "المقاولون العرب", "إنبي", "غزل المحلة", "أسوان",
+        "طلائع الجيش", "الإنتاج الحربي", "الداخلية", "مصر للمقاصة", "بروكسي",
+        "النصر", "تليفونات بني سويف", "الجونة", "فاركو"
+      ]
+    },
+    {
+      name: "الدوري الممتاز",
+      sponsorValue: 20000,
+      baseWeeklySalary: 4200,
+      baseMarketValue: 850000,
+      teams: [
+        "فريقي", "الأهلي", "الزمالك", "بيراميدز", "المصري",
+        "الاتحاد السكندري", "الإسماعيلي", "مودرن سبورت", "سيراميكا كليوباترا", "سموحة",
+        "زد", "الجونة", "البنك الأهلي", "فاركو", "إنبي",
+        "طلائع الجيش", "غزل المحلة", "المقاولون العرب"
+      ]
+    }
+  ];
+
+  const AFRICA_CLUBS_POOL = [
+    "ماميلودي صن داونز", "الترجي التونسي", "الوداد المغربي", "سيمبا التنزاني",
+    "شباب بلوزداد", "مازيمبي الكونغولي", "يانغ أفريكانز", "بترو أتلتيكو"
+  ];
+
+  const NATIONAL_FIXTURES_POOL = [
+    { comp: "تصفيات أفريقيا", opponent: "السنغال" },
+    { comp: "تصفيات أفريقيا", opponent: "المغرب" },
+    { comp: "تصفيات أفريقيا", opponent: "نيجيريا" },
+    { comp: "كأس العالم", opponent: "البرتغال" },
+    { comp: "كأس العالم", opponent: "الأرجنتين" },
+    { comp: "كأس العالم", opponent: "إسبانيا" }
+  ];
+
+  const WORLD_PLAYERS_MARKET = [
+    { id: "wp_messi", name: "ليونيل ميسي", role: "لاعب عالمي (RW/CAM)", price: 45000, powerBoost: 8 },
+    { id: "wp_haaland", name: "إيرلينغ هالاند", role: "لاعب عالمي (ST)", price: 42000, powerBoost: 8 },
+    { id: "wp_mbappe", name: "كيليان مبابي", role: "لاعب عالمي (LW/ST)", price: 40000, powerBoost: 7 },
+    { id: "wp_vini", name: "فينيسيوس جونيور", role: "لاعب عالمي (LW)", price: 32000, powerBoost: 6 },
+    { id: "wp_bellingham", name: "جود بيلينغهام", role: "لاعب عالمي (CM/CAM)", price: 30000, powerBoost: 6 },
+    { id: "wp_salah", name: "محمد صلاح", role: "لاعب عالمي (RW)", price: 34000, powerBoost: 7 }
+  ];
+
+  const WORLD_COACHES_MARKET = [
+    { id: "wc_guardiola", name: "بيب غوارديولا", role: "مدرب عالمي", price: 35000, powerBoost: 8 },
+    { id: "wc_ancelotti", name: "كارلو أنشيلوتي", role: "مدرب عالمي", price: 28000, powerBoost: 7 },
+    { id: "wc_klopp", name: "يورغن كلوب", role: "مدرب عالمي", price: 26000, powerBoost: 6 },
+    { id: "wc_mourinho", name: "جوزيه مورينيو", role: "مدرب عالمي", price: 22000, powerBoost: 5 }
+  ];
+
+  const SCORERS_ROSTER_TEMPLATE = [
+    { name: "إمام عاشور", nationality: "مصري", team: "الأهلي" },
+    { name: "زيزو", nationality: "مصري", team: "الزمالك" },
+    { name: "وسام أبو علي", nationality: "عربي", team: "الأهلي" },
+    { name: "فيستون ماييلي", nationality: "أجنبي", team: "بيراميدز" },
+    { name: "إبراهيم عادل", nationality: "مصري", team: "بيراميدز" },
+    { name: "أكرم عفيف", nationality: "عربي", team: "السد" },
+    { name: "كريستوفر مابولولو", nationality: "أجنبي", team: "الاتحاد السكندري" },
+    { name: "مصطفى محمد", nationality: "مصري", team: "نانت" },
+    { name: "يزن النعيمات", nationality: "عربي", team: "الأهلي القطري" },
+    { name: "إيفرتون دا سيلفا", nationality: "أجنبي", team: "سيراميكا كليوباترا" }
+  ];
+
+  const CUP_ROSTER_TEMPLATE = [
+    { name: "إمام عاشور", nationality: "مصري", team: "الأهلي" },
+    { name: "ناصر منسي", nationality: "مصري", team: "الزمالك" },
+    { name: "وسام أبو علي", nationality: "عربي", team: "الأهلي" },
+    { name: "فيستون ماييلي", nationality: "أجنبي", team: "بيراميدز" },
+    { name: "بغداد بونجاح", nationality: "عربي", team: "الشمال" },
+    { name: "بيرسي تاو", nationality: "أجنبي", team: "الأهلي" }
+  ];
+
+  const PRESET_SOCIAL_POSTS = [
+    "عيننا على الذهب ومفيش تراجع عن حلم المجد.. كل مباراة حكاية جديدة! 👑⚽",
+    "العمل بصمت والانفجار في الملعب هو أسلوبنا.. القادم أعظم بإذن الله! ⚡🔥",
+    "شكرًا لكل جماهيرنا الوفية.. وجودكم خلفنا يصنع الفارق في كل دقيقة! ❤️🏟️",
+    "الطموح بلا حدود والخطوة القادمة نحو القمة.. جاهزون للتحدي! 💪🌟"
+  ];
+
+  const FAN_SUPPORTER_TEMPLATES = [
+    {
+      authorPrefix: "رابطة مشجعي ",
+      text: "أداء قتالي يرفع الرأس في الملعب.. رابطة مشجعي النادي تقف صفًا واحدًا خلف نجمنا في كل جولة! 🔥📣",
+      comments: ["رابطة النادي دايمًا في ضهرك يا بطل ❤️", "روح عالية وتأثير واضح في الملعب 👏"]
+    },
+    {
+      author: "كريم المنشاوي (من الجمهور)",
+      text: "تابعت المباراة من أول دقيقة لآخر ثانية.. لمساتك وتحركاتك تصنع الفارق الحقيقي للفريق! ⚽🙌",
+      comments: ["اتفق معاك تمامًا يا كريم 🔥", "نجم بيقاتل على كل كرة 💪"]
+    },
+    {
+      author: "سارة عبد الرحمن (من الجمهور)",
+      text: "فخر كبير لكل مشجع بيحضر ويشجع.. استمر في التألق وإسعاد الجماهير في كل مباراة! 🌟❤️",
+      comments: ["كلام مظبوط جدًا يا سارة 👏", "القادم أجمل بإذن الله 🙌"]
+    },
+    {
+      author: "محمود طارق (من الجمهور)",
+      text: "المدرج كله كان يهتف باسمك بعد اللقطة الأخيرة.. ثبات المستوى سر النجاح الكبير! 🏟️🔥",
+      comments: ["المدرج ولّع ساعتها يا محمود 😂🔥", "أسطورة بكل معنى الكلمة 👑"]
+    },
+    {
+      author: "يوسف الدسوقي (من الجمهور)",
+      text: "كل مباراة تثبت إنك قد المسؤولية والتحدي.. ننتظر منك المزيد في الجولات القادمة! ⚡⚽",
+      comments: ["دايمًا على الموعد يا نجم 🔥", "بالتوفيق في المباراة الجاية ❤️"]
+    },
+    {
+      authorPrefix: "ألتراس ورابطة جمهور ",
+      text: "أينما يذهب الفريق نحن هناك.. دعمنا متواصل لنجمنا حتى نحقق كل الأهداف المرسومة! 💪📢",
+      comments: ["أقوى دعم جماهيري في الملعب ❤️🔥", "يد واحدة نحو القمة 🌟"]
+    }
+  ];
+
+  const PREMIER_STARS_SUPPORT_POSTS = [
+    {
+      author: "محمد أبو تريكة (نجم مصر المعتزل)",
+      time: "منذ 20 دقيقة",
+      text: "وصولك للدوري الممتاز خطوة مستحقة جدًا.. دلوقتي وقت إثبات الذات وسط الكبار والمنتخب، استمر بنفس الروح! 👏⚽",
+      likes: 64200,
+      comments: ["الماجيكو يثني على النجم في الممتاز ❤️", "كلام كبير من أسطورة كبيرة 🔥"]
+    },
+    {
+      author: "محمد بركات (نجم مصر المعتزل)",
+      time: "منذ 45 دقيقة",
+      text: "أهلاً بك في الدوري الممتاز يا بطل.. مستواك تطور بشكل لافت وتستحق تكون محط أنظار الجميع! 😄🔥",
+      likes: 49500,
+      comments: ["الزئبقي دايمًا داعم للمواهب 🙌", "نجم الممتاز القادم بقوة 💪"]
+    },
+    {
+      author: "بيب غوارديولا (مدرب عالمي)",
+      time: "منذ ساعة",
+      text: "في الدوري الممتاز يظهر معدن اللاعب الحقيقي.. تحركاتك الذكية وشجاعتك تجعلك لاعبًا يتابعه الجميع.",
+      likes: 78900,
+      comments: ["إشادة عالمية بعد صعود الممتاز 👏", "عقلية احترافية مميزة 🌟"]
+    },
+    {
+      author: "أليساندرو ديل بييرو (أسطورة أوروبا المعتزلة)",
+      time: "منذ ساعتين",
+      text: "التدرج من الدرجات وصولًا للدوري الممتاز يصنع لاعبًا مقاتلًا لا يخشى الضغوط.. مسيرة تستحق الاحترام.",
+      likes: 61300,
+      comments: ["أسطورة إيطاليا يتحدث عن رحلة الصعود 🔥", "فخر كبير 👑"]
+    }
+  ];
+
+  const LIFE_ITEMS = [
+    { id: "used_car", name: "🚘 عربية مستعملة", price: 1800, pop: 45, followers: 2500, type: "سيارة" },
+    { id: "gaming_rig", name: "🎮 استوديو ألعاب وبث رياضي", price: 4200, pop: 75, followers: 5000, type: "ترفيه" },
+    { id: "small_apt", name: "🏢 شقة مودرن", price: 7500, pop: 110, followers: 8500, type: "سكن" },
+    { id: "luxury_car", name: "🚙 عربية فاخرة", price: 18500, pop: 175, followers: 14000, type: "سيارة" },
+    { id: "watch_collection", name: "⌚ مجموعة ساعات فاخرة", price: 32000, pop: 230, followers: 22000, type: "رفاهية" },
+    { id: "modern_villa", name: "🏡 فيلا فاخرة بمسبح", price: 48000, pop: 320, followers: 35000, type: "سكن" },
+    { id: "super_car", name: "🏎️ سيارة خارقة", price: 95000, pop: 460, followers: 60000, type: "سيارة" },
+    { id: "private_resort", name: "🏝️ منتجع ساحلي خاص", price: 195000, pop: 650, followers: 100000, type: "عقار" },
+    { id: "mega_palace", name: "🏰 قصر الأسطورة", price: 380000, pop: 920, followers: 175000, type: "قصر" },
+    { id: "luxury_yacht", name: "🛥️ يخت ملكي عملاق", price: 620000, pop: 1250, followers: 260000, type: "رفاهية" },
+    { id: "football_empire", name: "⚽ أكاديميات كروية دولية", price: 950000, pop: 1700, followers: 380000, type: "إمبراطورية" },
+    { id: "private_jet_fleet", name: "✈️ طائرة خاصة للبطولات", price: 1450000, pop: 2300, followers: 520000, type: "طيران" },
+    { id: "premier_club_owner", name: "🏟️ امتلاك نادي في الدوري الممتاز", price: 2200000, pop: 3200, followers: 750000, type: "نادي" }
+  ];
+
+  const FAN_COMMENTS_POOL = [
+    "وحش الملعب بدون منازع 🔥🔥",
+    "الرقم ده يكبر يوم ورا يوم يا أسطورة 👑",
+    "أقوى نجم في الكورة المصرية والعربية 💪⚽",
+    "تفاعل جنوني من الجماهير في كل مكان ❤️🚀",
+    "مستنيين أرقام قياسية جديدة منك يا نجم 🌟"
+  ];
+
+  let career = null;
+  let currentNewsSub = "me";
+  let currentChampSub = "calendar";
+
+  function formatHashtagName(name) {
+    const clean = (name || "نجم_المستقبل").trim().replace(/\s+/g, "_");
+    return "#" + clean;
+  }
+
+  function getMatchRewards() {
+    return {
+      win: 500,
+      draw: 200,
+      loss: 100
+    };
+  }
+
+  function getSponsorOfferByDivision(divIdx) {
+    const idx = Math.max(0, Math.min(DIVISIONS.length - 1, divIdx || 0));
+    const div = DIVISIONS[idx];
+    return {
+      value: div.sponsorValue,
+      followers: 2500 + idx * 3500,
+      divName: div.name
+    };
+  }
+
+  function computeSalaryStructure(weeklyVal, seasonNum) {
+    const weekly = Math.max(200, Math.round(weeklyVal || 200));
+    const monthly = weekly * 5;
+    const seasonBonus = Math.max(0, (seasonNum || 1) - 1) * 1500;
+    const annual = weekly * 52 + seasonBonus;
+    return {
+      weekly: weekly,
+      monthly: monthly,
+      annual: annual,
+      seasonBonus: seasonBonus
+    };
+  }
+
+  function calculateMarketValue() {
+    if (!career) return 15000;
+    const divIdx = career.seasonData ? (career.seasonData.divisionIndex || 0) : 0;
+    const div = DIVISIONS[Math.max(0, Math.min(DIVISIONS.length - 1, divIdx))];
+    const seasonBonus = Math.max(0, (career.season || 1) - 1) * Math.round(div.baseMarketValue * 0.25);
+    const goalBonus = (career.careerGoals || 0) * Math.round(div.baseMarketValue * 0.04);
+    const followerBonus = Math.floor((career.followers || 0) * 0.35);
+    return div.baseMarketValue + seasonBonus + goalBonus + followerBonus;
+  }
+
+  function buildSupporterPostsAfterMatch(clubName, matchLabel) {
+    const startIdx = (career.matchesPlayed || 0) % FAN_SUPPORTER_TEMPLATES.length;
+    const out = [];
+    for (let i = 0; i < 5; i++) {
+      const tpl = FAN_SUPPORTER_TEMPLATES[(startIdx + i) % FAN_SUPPORTER_TEMPLATES.length];
+      const authorName = tpl.authorPrefix ? (tpl.authorPrefix + clubName) : tpl.author;
+      out.push({
+        id: "sup-" + (career.matchesPlayed || 0) + "-" + i,
+        author: authorName,
+        time: matchLabel || "بعد المباراة الأخيرة",
+        text: tpl.text,
+        likes: 1200 + ((career.matchesPlayed || 1) * 350) + (i * 210),
+        comments: tpl.comments.slice()
+      });
+    }
+    return out.slice(0, 5);
+  }
+
+  function pushWelcomeMessageForClub(clubName, weeklyVal, seasonNum, reasonLabel) {
+    if (!career || !Array.isArray(career.messages)) return;
+    const sal = computeSalaryStructure(weeklyVal, seasonNum);
+    career.messages.unshift({
+      id: "welcome-club-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+      sender: clubName,
+      tag: reasonLabel || "رسالة ترحيب",
+      text: "مرحبًا بك يا " + career.playerName + " في صفوف " + clubName + "! راتبك الأسبوعي $" + sal.weekly.toLocaleString() + "، الشهري $" + sal.monthly.toLocaleString() + "، والسنوي $" + sal.annual.toLocaleString() + (sal.seasonBonus > 0 ? (" (يشمل بونص موسم +$" + sal.seasonBonus.toLocaleString() + ")") : "") + ".",
+      unread: true
+    });
+  }
+
+  function triggerPeriodicMessagesIfDue(roundNum, playerName, clubName, divName) {
+    if (!career || !Array.isArray(career.messages) || career.retired) return;
+    if (roundNum % 3 !== 0) return;
+
+    const cycleIdx = Math.floor(roundNum / 3) % 4;
+    if (cycleIdx === 1) {
+      career.messages.unshift({
+        id: "scout-omar-" + Date.now() + "-" + roundNum,
+        sender: "عمر (الوكيل)",
+        tag: "متابعة الكشافين",
+        text: "يا " + playerName + "، كشافون من أندية في " + divName + " يتابعون مبارياتك باهتمام كبير، والحديث عنك بدأ يصل لمدربي الأندية والمنتخب!",
+        unread: true
+      });
+    } else if (cycleIdx === 2) {
+      career.messages.unshift({
+        id: "coach-msg-" + Date.now() + "-" + roundNum,
+        sender: "مدرب " + clubName,
+        tag: "إشادة المدرب",
+        text: "أداؤك في " + clubName + " يثبت أنك مشروع نجم كبير. واصل التركيز في التدريبات لتثبيت قدمك في القمة.",
+        unread: true
+      });
+    } else if (cycleIdx === 3) {
+      const legends = [
+        { name: "محمد أبو تريكة", msg: "يا " + playerName + "، الكورة بتحب اللي بيخلص ليها في الملعب. خليك واثق في نفسك والجاي أحلى بإذن الله!" },
+        { name: "محمد بركات", msg: "عاش يا " + playerName + "! روحك الحلوة ومجهودك في الملعب لافتين جدًا، كمل وافرح الجماهير!" },
+        { name: "وائل جمعة", msg: "القوة والالتزام هما سر الاستمرارية يا " + playerName + "، واصل القتال في كل جولة!" },
+        { name: "أحمد حسن", msg: "طريق الأندية الكبيرة والمنتخب مفتوح قدامك يا " + playerName + " طول ما مستواك ثابت ومرتفع." }
+      ];
+      const pick = legends[career.matchesPlayed % legends.length];
+      career.messages.unshift({
+        id: "legend-msg-" + Date.now() + "-" + roundNum,
+        sender: pick.name + " (نجم معتزل)",
+        tag: "رسالة دعم",
+        text: pick.msg,
+        unread: true
+      });
+    } else {
+      career.messages.unshift({
+        id: "nt-scout-" + Date.now() + "-" + roundNum,
+        sender: "عمر (الوكيل)",
+        tag: "رادار المنتخب",
+        text: "متابعو المنتخب يراقبون أرقامك ومساهماتك عن قرب؛ كل مباراة جيدة تقربك خطوة أكبر من الاستدعاء.",
+        unread: true
+      });
+    }
+  }
+
+  function uniqueTeamsList(rawTeams, clubLabel) {
+    const seen = {};
+    const out = [];
+    for (let i = 0; i < rawTeams.length; i++) {
+      const candidate = rawTeams[i] === "فريقي" ? clubLabel : rawTeams[i];
+      if (!seen[candidate]) {
+        seen[candidate] = true;
+        out.push(candidate);
+      }
+    }
+    return out;
+  }
+
+  function generateDoubleRoundRobin(teams) {
+    const list = teams.slice();
+    if (list.length % 2 !== 0) list.push("راحة");
+    const n = list.length;
+    const roundsPerLeg = n - 1;
+    const half = n / 2;
+    const rotating = list.slice(1);
+    const firstLeg = [];
+
+    for (let r = 0; r < roundsPerLeg; r++) {
+      const roundMatches = [];
+      const current = [list[0]].concat(rotating);
+      for (let i = 0; i < half; i++) {
+        const home = i % 2 === 0 ? current[i] : current[n - 1 - i];
+        const away = i % 2 === 0 ? current[n - 1 - i] : current[i];
+        if (home !== "راحة" && away !== "راحة") {
+          roundMatches.push({ home: home, away: away });
+        }
+      }
+      firstLeg.push(roundMatches);
+      rotating.unshift(rotating.pop());
+    }
+
+    const secondLeg = firstLeg.map(function(roundMatches) {
+      return roundMatches.map(function(m) {
+        return { home: m.away, away: m.home };
+      });
+    });
+
+    return firstLeg.concat(secondLeg);
+  }
+
+  function buildAfricaStandings(clubLabel) {
+    const contenders = [clubLabel, "الأهلي", "الزمالك", "بيراميدز"].concat(AFRICA_CLUBS_POOL);
+    const seen = {};
+    const list = [];
+    contenders.forEach(function(t) {
+      if (!seen[t]) {
+        seen[t] = true;
+        list.push({
+          team: t,
+          played: 0,
+          pts: 0,
+          isMe: t === clubLabel
+        });
+      }
+    });
+    return list;
+  }
+
+  function buildDivisionSeasonState(divisionIndex, playerName, clubLabel) {
+    const idx = Math.max(0, Math.min(DIVISIONS.length - 1, divisionIndex || 0));
+    const div = DIVISIONS[idx];
+    const teams = uniqueTeamsList(div.teams, clubLabel);
+    const scheduleByRound = generateDoubleRoundRobin(teams);
+
+    const standings = teams.map(function(t, i) {
+      const isMe = t === clubLabel;
+      return {
+        team: t,
+        played: 0,
+        pts: 0,
+        strength: isMe ? 75 : Math.min(92, 74 + (i % 9) * 2),
+        isMe: isMe
+      };
+    });
+
+    const leagueScorers = [
+      { name: playerName, nationality: "نجمك", team: clubLabel, goals: 0, isMe: true }
+    ].concat(SCORERS_ROSTER_TEMPLATE.map(function(s) {
+      return {
+        name: s.name,
+        nationality: s.nationality,
+        team: teams.indexOf(s.team) !== -1 ? s.team : (teams[1] || s.team),
+        goals: 0,
+        isMe: false
+      };
+    }));
+
+    const cupScorers = [
+      { name: playerName, nationality: "نجمك", team: clubLabel, goals: 0, isMe: true }
+    ].concat(CUP_ROSTER_TEMPLATE.map(function(s) {
+      return {
+        name: s.name,
+        nationality: s.nationality,
+        team: s.team,
+        goals: 0,
+        isMe: false
+      };
+    }));
+
+    const africaMatches = [];
+    const nationalMatches = [];
+    for (let r = 1; r <= scheduleByRound.length; r++) {
+      if (idx === DIVISIONS.length - 1 && r % 3 === 0) {
+        const afOpp = AFRICA_CLUBS_POOL[(r / 3 - 1) % AFRICA_CLUBS_POOL.length];
+        africaMatches.push({
+          round: r,
+          comp: "أفريقيا",
+          match: clubLabel + " vs " + afOpp
+        });
+      }
+      if (idx >= 3 && r % 4 === 0) {
+        const nf = NATIONAL_FIXTURES_POOL[(r / 4 - 1) % NATIONAL_FIXTURES_POOL.length];
+        nationalMatches.push({
+          round: r,
+          comp: nf.comp,
+          match: "المنتخب vs " + nf.opponent
+        });
+      }
+    }
+
+    return {
+      divisionIndex: idx,
+      divisionName: div.name,
+      teamCount: teams.length,
+      totalRounds: scheduleByRound.length,
+      currentRound: 1,
+      scheduleByRound: scheduleByRound,
+      africaMatches: africaMatches,
+      nationalMatches: nationalMatches,
+      standings: standings,
+      africaStandings: idx === DIVISIONS.length - 1 ? buildAfricaStandings(clubLabel) : [],
+      scorers: leagueScorers,
+      cupScorers: cupScorers,
+      lastRoundScorers: [],
+      lastResult: "",
+      lastOutcomeType: ""
+    };
+  }
+
+  function recordClubSeason(clubName, divName, seasonNum, ageVal, noteText) {
+    if (!career) return;
+    if (!Array.isArray(career.clubHistory)) career.clubHistory = [];
+    const existing = career.clubHistory.find(function(c) { return c.club === clubName; });
+    if (existing) {
+      existing.seasonsCount += 1;
+      existing.lastAge = ageVal;
+      existing.divisionName = divName;
+      if (noteText) existing.note = noteText;
+    } else {
+      career.clubHistory.push({
+        club: clubName,
+        divisionName: divName,
+        seasonsCount: 1,
+        fromSeason: seasonNum,
+        startAge: ageVal,
+        lastAge: ageVal,
+        note: noteText || "انضمام للنادي"
+      });
+    }
+  }
+
+  function buildInitialCareer(playerName, pos, jerseyNumber) {
+    const cleanName = playerName || "نجم المستقبل";
+    const initialClub = "مركز شباب الحامول";
+    const spon0 = getSponsorOfferByDivision(0);
+    const weekly0 = DIVISIONS[0].baseWeeklySalary;
+    const sal0 = computeSalaryStructure(weekly0, 1);
+
+    return {
+      playerName: cleanName,
+      pos: pos || "ST",
+      jerseyNumber: jerseyNumber || 9,
+      age: MIN_AGE,
+      retired: false,
+      awardToast: "",
+      weeklySalary: sal0.weekly,
+      monthlySalary: sal0.monthly,
+      annualSalary: sal0.annual,
+      seasonBonus: sal0.seasonBonus,
+      contractSignedThisWindow: false,
+      lastSeasonFollowerGain: 0,
+      reachedPremierNotified: false,
+      marketValue: DIVISIONS[0].baseMarketValue,
+      contractOffers: [],
+      sponsorOffers: [
+        {
+          id: "spon-div-0",
+          sender: "الراعي الرسمي للدرجة الرابعة",
+          tag: "رعاية " + spon0.divName,
+          text: "عقد رعاية بقيمة $" + spon0.value.toLocaleString() + " مخصص لقيمة " + spon0.divName + ".",
+          actionLabel: "تفعيل عقد الرعاية (+$" + spon0.value.toLocaleString() + ")",
+          rewardCash: spon0.value,
+          rewardFollowers: spon0.followers,
+          handled: false
+        }
+      ],
+      postRetire: {
+        mode: "coaching",
+        clubName: initialClub,
+        budget: 90000,
+        squadPower: 76,
+        hiredPlayers: [],
+        hiredCoaches: [],
+        lastTransferNews: "الفرق المنافسة قوية وتجري صفقات مستمرة لتعزيز صفوفها."
+      },
+      awards: {
+        topScorer: 0,
+        leagueTitle: 0,
+        cupTitle: 0,
+        bestInEgypt: 0,
+        bestInAfrica: 0
+      },
+      nationalCareer: {
+        calledUp: false,
+        stage: "متابعة المستوى للمنتخب",
+        afconStatus: "تصفيات أفريقيا",
+        worldCupStatus: "تصفيات كأس العالم",
+        coachTrust: 65,
+        fansTrust: 70,
+        matchesLog: []
+      },
+      club: initialClub,
+      season: 1,
+      matchesPlayed: 0,
+      careerGoals: 0,
+      careerAssists: 0,
+      goalMilestoneTier: 1,
+      assistMilestoneTier: 1,
+      matchPrepChoice: null,
+      trainingScore: 80,
+      xpPoints: 0,
+      nationalTeam: "المنتخب الأول",
+      cash: 2000,
+      popularity: 150,
+      followers: 12500,
+      ownedLife: [],
+      clubHistory: [
+        {
+          club: initialClub,
+          divisionName: DIVISIONS[0].name,
+          seasonsCount: 1,
+          fromSeason: 1,
+          startAge: MIN_AGE,
+          lastAge: MIN_AGE,
+          note: "بداية المسيرة في سن 17"
+        }
+      ],
+      seasonData: buildDivisionSeasonState(0, cleanName, initialClub),
+      ratios: {
+        fitness: 85,
+        coachTrust: 75,
+        fansTrust: 78
+      },
+      attributes: {
+        "السرعة": 72,
+        "القوة": 68,
+        "التسديد": 74,
+        "التمرير": 69,
+        "المراوغة": 73,
+        "التموضع": 71
+      },
+      messages: [
+        {
+          id: "welcome-1",
+          sender: initialClub,
+          tag: "رسالة ترحيب",
+          text: "أهلاً بك يا " + cleanName + " (العمر 17) في " + initialClub + "! راتبك الأسبوعي $" + sal0.weekly.toLocaleString() + "، الشهري $" + sal0.monthly.toLocaleString() + "، والسنوي $" + sal0.annual.toLocaleString() + ".",
+          unread: true
+        }
+      ],
+      posts: [
+        {
+          id: "p-1",
+          time: "منذ ساعة",
+          text: PRESET_SOCIAL_POSTS[0] + " " + formatHashtagName(cleanName),
+          likes: 4850,
+          comments: [
+            "وحش الملعب بدون منازع 🔥🔥",
+            "الرقم ده يكبر يوم ورا يوم يا أسطورة 👑"
+          ]
+        }
+      ],
+      supporterPosts: buildSupporterPostsAfterMatch(initialClub, "بداية المسيرة"),
+      news: {
+        me: [
+          { title: "انطلاقة شابة في سن 17", body: "اللاعب يبدأ رحلته بطموح كبير وتطوير مستمر عبر نقاط الـ XP." },
+          { title: "طريق المنتخب والجوائز", body: "المستوى في كل موسم يحدد الانضمام للمنتخب في تصفيات أفريقيا وكأس العالم والمنافسة على الجوائز." }
+        ],
+        team: [
+          { title: "منافسة قوية و14 فريقًا", body: "الفرق المنافسة قوية وتبرم صفقات لتعزيز صفوفها تمامًا مثل فريقك." },
+          { title: "المنافسات الأفريقية في الممتاز", body: "في الدوري الممتاز تشتعل المنافسات الأفريقية جنبًا إلى جنب مع البطولات المحلية." }
+        ],
+        transfers: [
+          { title: "سباق الأندية على التعاقد", body: "تتنافس الأندية على توقيعك بعروض راتب أسبوعي وشهري وسنوي وبونص مواسم." },
+          { title: "عقود رعاية متصاعدة حسب الدوري", body: "كل درجة في الدوري تمنح عقود رعاية بقيمة أعلى من الدرجة السابقة." }
+        ],
+        league: [
+          { title: "بداية مصفرة للهدافين في كل دوري", body: "يبدأ جدول الهدافين من 0 في بداية كل دوري جديد وتُضاف الأهداف تلقائيًا مع كل جولة." },
+          { title: "نظام الدرجات والترقي", body: "الدرجات الرابعة والثالثة والثانية والأولى تضم 14 فريقًا، بينما يضم الدوري الممتاز 18 فريقًا." }
+        ]
+      },
+      cupInfo: {
+        stage: "دور الـ 16",
+        nextOpponent: "الأهلي",
+        format: "خروج المغلوب"
+      }
+    };
+  }
+
+  function ensureValidSeasonData() {
+    if (!career) return;
+    if (!career.club) career.club = "مركز شباب الحامول";
+    if (typeof career.age !== "number") career.age = MIN_AGE;
+    if (typeof career.retired !== "boolean") career.retired = false;
+    if (typeof career.awardToast !== "string") career.awardToast = "";
+    if (typeof career.contractSignedThisWindow !== "boolean") career.contractSignedThisWindow = false;
+    if (typeof career.lastSeasonFollowerGain !== "number") career.lastSeasonFollowerGain = 0;
+    if (typeof career.reachedPremierNotified !== "boolean") career.reachedPremierNotified = false;
+    if (!Array.isArray(career.contractOffers)) career.contractOffers = [];
+    if (!Array.isArray(career.sponsorOffers)) career.sponsorOffers = [];
+    if (!Array.isArray(career.supporterPosts) || career.supporterPosts.length === 0) {
+      career.supporterPosts = buildSupporterPostsAfterMatch(career.club, "تحديث الجماهير");
+    } else if (career.supporterPosts.length > 5) {
+      career.supporterPosts = career.supporterPosts.slice(0, 5);
+    }
+
+    const idx0 = career.seasonData ? (career.seasonData.divisionIndex || 0) : 0;
+    if (typeof career.weeklySalary !== "number") {
+      career.weeklySalary = DIVISIONS[idx0].baseWeeklySalary;
+    }
+    const sal = computeSalaryStructure(career.weeklySalary, career.season || 1);
+    career.weeklySalary = sal.weekly;
+    career.monthlySalary = sal.monthly;
+    career.annualSalary = sal.annual;
+    career.seasonBonus = sal.seasonBonus;
+    career.marketValue = calculateMarketValue();
+
+    if (!career.awards) {
+      career.awards = { topScorer: 0, leagueTitle: 0, cupTitle: 0, bestInEgypt: 0, bestInAfrica: 0 };
+    }
+    if (!career.nationalCareer) {
+      career.nationalCareer = {
+        calledUp: false,
+        stage: "متابعة المستوى للمنتخب",
+        afconStatus: "تصفيات أفريقيا",
+        worldCupStatus: "تصفيات كأس العالم",
+        coachTrust: 65,
+        fansTrust: 70,
+        matchesLog: []
+      };
+    }
+    if (!Array.isArray(career.nationalCareer.matchesLog)) career.nationalCareer.matchesLog = [];
+    if (!career.postRetire) {
+      career.postRetire = {
+        mode: "coaching",
+        clubName: career.club,
+        budget: 90000,
+        squadPower: 76,
+        hiredPlayers: [],
+        hiredCoaches: [],
+        lastTransferNews: "الفرق المنافسة قوية وتجري صفقات مستمرة لتعزيز صفوفها."
+      };
+    }
+    if (!Array.isArray(career.postRetire.hiredPlayers)) career.postRetire.hiredPlayers = [];
+    if (!Array.isArray(career.postRetire.hiredCoaches)) career.postRetire.hiredCoaches = [];
+    if (typeof career.xpPoints !== "number") career.xpPoints = 0;
+    if (!Array.isArray(career.clubHistory)) {
+      career.clubHistory = [
+        {
+          club: career.club,
+          divisionName: DIVISIONS[0].name,
+          seasonsCount: Math.max(1, career.season || 1),
+          fromSeason: 1,
+          startAge: MIN_AGE,
+          lastAge: career.age,
+          note: "سجل النادي"
+        }
+      ];
+    }
+    if (!career.ratios) career.ratios = { fitness: 85, coachTrust: 75, fansTrust: 78 };
+    if (!career.attributes) {
+      career.attributes = {
+        "السرعة": 72, "القوة": 68, "التسديد": 74,
+        "التمرير": 69, "المراوغة": 73, "التموضع": 71
+      };
+    }
+
+    let sd = career.seasonData;
+    const needsRebuild =
+      !sd ||
+      !Array.isArray(sd.scheduleByRound) ||
+      sd.scheduleByRound.length === 0 ||
+      !Array.isArray(sd.standings) ||
+      sd.standings.length === 0 ||
+      !Array.isArray(sd.scorers);
+
+    if (needsRebuild) {
+      career.seasonData = buildDivisionSeasonState(0, career.playerName, career.club);
+      sd = career.seasonData;
+    }
+
+    if (!Array.isArray(sd.africaMatches)) sd.africaMatches = [];
+    if (!Array.isArray(sd.nationalMatches)) sd.nationalMatches = [];
+
+    if (sd.divisionIndex === DIVISIONS.length - 1 && (!Array.isArray(sd.africaStandings) || sd.africaStandings.length === 0)) {
+      sd.africaStandings = buildAfricaStandings(career.club);
+    }
+
+    const seenTeams = {};
+    sd.standings = sd.standings.filter(function(row, idx) {
+      if (seenTeams[row.team]) return false;
+      seenTeams[row.team] = true;
+      row.isMe = row.team === career.club;
+      if (typeof row.strength !== "number") {
+        row.strength = row.isMe ? 75 : Math.min(92, 74 + (idx % 9) * 2);
+      }
+      return true;
+    });
+
+    sd.totalRounds = sd.scheduleByRound.length;
+    if (!sd.currentRound || sd.currentRound < 1) {
+      sd.currentRound = 1;
+    } else if (sd.currentRound > sd.totalRounds) {
+      sd.currentRound = sd.totalRounds;
+    }
+
+    if (!Array.isArray(sd.lastRoundScorers)) sd.lastRoundScorers = [];
+  }
+
+  function readSavedCareer() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return null;
+      return JSON.parse(raw);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeSavedCareer(data) {
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+    } catch (e) {}
+  }
+
+  function dismissAwardNotification() {
+    if (!career) return;
+    career.awardToast = "";
+    renderAllHub();
+  }
+
+  function refreshStartInterface() {
+    const saved = readSavedCareer();
+    const btnContinue = document.getElementById("btnContinueCareer");
+    const statusText = document.getElementById("saveStatusText");
+
+    if (saved && saved.playerName) {
+      btnContinue.disabled = false;
+      const divName = saved.seasonData ? saved.seasonData.divisionName : "الدرجة الرابعة";
+      const ageVal = saved.age || MIN_AGE;
+      statusText.textContent = "مسيرة محفوظة: " + saved.playerName + " (" + ageVal + " سنة • " + divName + ")";
+    } else {
+      btnContinue.disabled = true;
+      statusText.textContent = "لا توجد مسيرة محفوظة حاليًا";
+    }
+  }
+
+  function openSetupScreen() {
+    document.getElementById("startInterface").classList.add("hidden");
+    document.getElementById("careerHub").classList.add("hidden");
+    document.getElementById("setupInterface").classList.remove("hidden");
+    syncSuggestedNumber();
+  }
+
+  function backToStart() {
+    document.getElementById("setupInterface").classList.add("hidden");
+    document.getElementById("careerHub").classList.add("hidden");
+    document.getElementById("startInterface").classList.remove("hidden");
+    refreshStartInterface();
+  }
+
+  function syncSuggestedNumber() {
+    const pos = document.getElementById("inputPlayerPos").value;
+    const cfg = POS_CONFIG[pos];
+    if (cfg) {
+      document.getElementById("inputJerseyNum").value = cfg.num;
+    }
+  }
+
+  function confirmNewPlayer() {
+    const nameRaw = document.getElementById("inputPlayerName").value.trim();
+    const pos = document.getElementById("inputPlayerPos").value;
+    let num = parseInt(document.getElementById("inputJerseyNum").value, 10);
+    if (isNaN(num) || num < 1) num = (POS_CONFIG[pos] && POS_CONFIG[pos].num) || 9;
+    if (num > 99) num = 99;
+
+    career = buildInitialCareer(nameRaw || "نجم المستقبل", pos, num);
+    ensureValidSeasonData();
+    writeSavedCareer(career);
+    enterCareerHub();
+  }
+
+  function continueCareer() {
+    const saved = readSavedCareer();
+    if (!saved || !saved.playerName) return;
+    career = saved;
+    if (!career.goalMilestoneTier) career.goalMilestoneTier = 1;
+    if (!career.assistMilestoneTier) career.assistMilestoneTier = 1;
+    ensureValidSeasonData();
+    enterCareerHub();
+  }
+
+  function enterCareerHub() {
+    ensureValidSeasonData();
+    document.getElementById("startInterface").classList.add("hidden");
+    document.getElementById("setupInterface").classList.add("hidden");
+    document.getElementById("careerHub").classList.remove("hidden");
+    if (career.retired) {
+      switchMainSection("postRetire");
+    } else {
+      switchMainSection("championships");
+    }
+    renderAllHub();
+  }
+
+  function switchMainSection(sec) {
+    if (sec === "postRetire" && (!career || !career.retired)) return;
+    ["championships", "player", "transfers", "messages", "awards", "career", "seasons", "life", "social", "news", "postRetire"].forEach(function(id) {
+      const secEl = document.getElementById("sec-" + id);
+      const tabEl = document.getElementById("mainTab-" + id);
+      if (secEl) secEl.classList.toggle("hidden", id !== sec);
+      if (tabEl) tabEl.classList.toggle("active", id === sec);
+    });
+    if (sec === "messages" && career && Array.isArray(career.messages)) {
+      career.messages.forEach(function(m) {
+        m.unread = false;
+      });
+      renderMessagesBadgeAndList();
+      writeSavedCareer(career);
+    }
+  }
+
+  function switchNewsSub(subKey, btnEl) {
+    currentNewsSub = subKey;
+    document.querySelectorAll("#newsSubTabs .sub-tab-btn").forEach(function(b) {
+      b.classList.remove("active");
+    });
+    if (btnEl) btnEl.classList.add("active");
+    renderNewsContent();
+  }
+
+  function switchChampSub(subKey, btnEl) {
+    currentChampSub = subKey;
+    document.querySelectorAll("#champSubTabs .sub-tab-btn").forEach(function(b) {
+      b.classList.remove("active");
+    });
+    if (btnEl) btnEl.classList.add("active");
+    renderChampContent();
+  }
+
+  function selectMatchPrep(choice) {
+    if (!career || career.retired) return;
+    ensureValidSeasonData();
+    career.matchPrepChoice = choice;
+
+    if (choice === "rest") {
+      career.ratios.fitness = 100;
+    } else if (choice === "train") {
+      career.trainingScore = 100;
+      career.ratios.coachTrust = Math.min(100, career.ratios.coachTrust + 3);
+      career.attributes["التسديد"] = Math.min(99, career.attributes["التسديد"] + 1);
+      career.attributes["السرعة"] = Math.min(99, career.attributes["السرعة"] + 1);
+    }
+
+    renderAllHub();
+  }
+
+  function upgradeAttributeWithXp(attrKey) {
+    if (!career || career.retired || (career.xpPoints || 0) <= 0) return;
+    const currentVal = career.attributes[attrKey] || 70;
+    if (currentVal >= 99) return;
+    career.attributes[attrKey] = currentVal + 1;
+    career.xpPoints -= 1;
+    renderAllHub();
+  }
+
+  function getMyRoundFixture(sd, roundNum) {
+    const roundMatches = (sd.scheduleByRound && sd.scheduleByRound[roundNum - 1]) || [];
+    for (let i = 0; i < roundMatches.length; i++) {
+      const m = roundMatches[i];
+      if (m.home === career.club || m.away === career.club) {
+        return m;
+      }
+    }
+    return roundMatches[0] || { home: career.club, away: "المنافس" };
+  }
+
+  function addGoalToScorerEntry(scorersArr, name, nationality, team, goalsToAdd) {
+    if (goalsToAdd <= 0) return;
+    let entry = scorersArr.find(function(sc) { return sc.name === name; });
+    if (!entry) {
+      entry = {
+        name: name,
+        nationality: nationality || "مصري",
+        team: team,
+        goals: 0,
+        isMe: name === career.playerName
+      };
+      scorersArr.push(entry);
+    }
+    entry.goals += goalsToAdd;
+  }
+
+  function simulateRivalTransfersInRound(sd) {
+    const rivals = sd.standings.filter(function(row) { return !row.isMe && row.team !== career.club; });
+    if (rivals.length === 0) return;
+    const picked = rivals[Math.floor(Math.random() * rivals.length)];
+    picked.strength = Math.min(96, (picked.strength || 76) + 2);
+    career.postRetire.lastTransferNews = "صفقة قوية لـ " + picked.team + " لرفع قوة الفريق في المنافسة!";
+  }
+
+  function updateAfricaAndNationalProgress(sd, outcomeType) {
+    const avgAttr = (
+      (career.attributes["السرعة"] || 70) +
+      (career.attributes["التسديد"] || 70) +
+      (career.attributes["المراوغة"] || 70)
+    ) / 3;
+
+    if (sd.divisionIndex === DIVISIONS.length - 1 && Array.isArray(sd.africaStandings) && sd.africaStandings.length > 0) {
+      const myAfRow = sd.africaStandings.find(function(r) { return r.team === career.club || r.isMe; });
+      if (myAfRow) {
+        myAfRow.played += 1;
+        myAfRow.pts += outcomeType === "win" ? 3 : (outcomeType === "draw" ? 1 : 0);
+      }
+      sd.africaStandings.forEach(function(r) {
+        if (r.team !== career.club && !r.isMe && Math.random() < 0.5) {
+          r.played += 1;
+          r.pts += Math.random() < 0.55 ? 3 : 1;
+        }
+      });
+    }
+
+    const levelReady = avgAttr >= 76 || career.careerGoals >= 5 || sd.divisionIndex >= 2;
+    if (levelReady) {
+      career.nationalCareer.calledUp = true;
+      career.nationalCareer.stage = "قائمة المنتخب الأساسية";
+      career.nationalCareer.coachTrust = Math.min(100, career.nationalCareer.coachTrust + (outcomeType === "win" ? 3 : 1));
+      career.nationalCareer.fansTrust = Math.min(100, career.nationalCareer.fansTrust + (outcomeType === "win" ? 3 : 1));
+      career.nationalCareer.afconStatus = sd.currentRound > sd.totalRounds / 2 ? "تصفيات أفريقيا — متأهل" : "تصفيات أفريقيا — صدارة المجموعة";
+      career.nationalCareer.worldCupStatus = avgAttr >= 82 || sd.divisionIndex >= 3 ? "كأس العالم — ضمن الحسابات القوية" : "تصفيات كأس العالم — منافسة مستمرة";
+    } else {
+      career.nationalCareer.calledUp = false;
+      career.nationalCareer.stage = "تحت متابعة مدرب المنتخب";
+      career.nationalCareer.afconStatus = "تصفيات أفريقيا — متابعة الأداء";
+      career.nationalCareer.worldCupStatus = "تصفيات كأس العالم — بناء الجاهزية";
+    }
+  }
+
+  function playNationalOrAfricaMatch(mode) {
+    if (!career) return;
+    ensureValidSeasonData();
+    const sd = career.seasonData;
+    const rewards = getMatchRewards();
+
+    if (mode === "national") {
+      const nf = NATIONAL_FIXTURES_POOL[career.nationalCareer.matchesLog.length % NATIONAL_FIXTURES_POOL.length];
+      const roll = Math.random();
+      let resText = "";
+      if (roll < 0.52) {
+        career.cash += rewards.win;
+        career.nationalCareer.coachTrust = Math.min(100, career.nationalCareer.coachTrust + 4);
+        career.nationalCareer.fansTrust = Math.min(100, career.nationalCareer.fansTrust + 4);
+        resText = "🟢 فوز (" + nf.comp + "): المنتخب 2 - 1 " + nf.opponent + " (+$" + rewards.win.toLocaleString() + ")";
+        sd.lastOutcomeType = "win";
+      } else if (roll < 0.78) {
+        career.cash += rewards.draw;
+        career.nationalCareer.coachTrust = Math.min(100, career.nationalCareer.coachTrust + 1);
+        resText = "🟡 تعادل (" + nf.comp + "): المنتخب 1 - 1 " + nf.opponent + " (+$" + rewards.draw.toLocaleString() + ")";
+        sd.lastOutcomeType = "draw";
+      } else {
+        career.cash += rewards.loss;
+        resText = "🔴 خسارة (" + nf.comp + "): المنتخب 0 - 1 " + nf.opponent + " (+$" + rewards.loss.toLocaleString() + ")";
+        sd.lastOutcomeType = "loss";
+      }
+      career.nationalCareer.calledUp = true;
+      career.nationalCareer.stage = "مشارك دوليًا (" + nf.comp + ")";
+      career.nationalCareer.matchesLog.unshift(resText);
+      sd.lastResult = resText;
+    } else if (mode === "africa" && sd.divisionIndex === DIVISIONS.length - 1) {
+      const afOpp = AFRICA_CLUBS_POOL[Math.floor(Math.random() * AFRICA_CLUBS_POOL.length)];
+      const roll = Math.random();
+      let outcome = "draw";
+      if (roll < 0.55) {
+        outcome = "win";
+        career.cash += rewards.win;
+        sd.lastResult = "🟢 فوز أفريقي: " + career.club + " 2 - 0 " + afOpp + " (+$" + rewards.win.toLocaleString() + ")";
+        sd.lastOutcomeType = "win";
+      } else if (roll < 0.8) {
+        outcome = "draw";
+        career.cash += rewards.draw;
+        sd.lastResult = "🟡 تعادل أفريقي: " + career.club + " 1 - 1 " + afOpp + " (+$" + rewards.draw.toLocaleString() + ")";
+        sd.lastOutcomeType = "draw";
+      } else {
+        outcome = "loss";
+        career.cash += rewards.loss;
+        sd.lastResult = "🔴 خسارة أفريقية: " + career.club + " 0 - 1 " + afOpp + " (+$" + rewards.loss.toLocaleString() + ")";
+        sd.lastOutcomeType = "loss";
+      }
+      updateAfricaAndNationalProgress(sd, outcome);
+    }
+
+    career.supporterPosts = buildSupporterPostsAfterMatch(career.club, "بعد مباراة دولية/قارية");
+    renderAllHub();
+  }
+
+  function playNextLeagueRound() {
+    if (!career) return;
+    ensureValidSeasonData();
+    const sd = career.seasonData;
+
+    const rewards = getMatchRewards();
+    const roundMatches = sd.scheduleByRound[sd.currentRound - 1] || [];
+    const prepBonus = career.matchPrepChoice === "train" ? 0.08 : (career.matchPrepChoice === "rest" ? 0.05 : 0);
+
+    let playerMatchProcessed = false;
+    let earnedXp = 1;
+    const roundGoalLog = [];
+
+    for (let i = 0; i < roundMatches.length; i++) {
+      const m = roundMatches[i];
+      const homeRow = sd.standings.find(function(s) { return s.team === m.home; });
+      const awayRow = sd.standings.find(function(s) { return s.team === m.away; });
+      if (!homeRow || !awayRow) continue;
+
+      homeRow.played += 1;
+      awayRow.played += 1;
+
+      const isPlayerMatch = (m.home === career.club || m.away === career.club);
+      if (isPlayerMatch) {
+        playerMatchProcessed = true;
+        career.matchesPlayed += 1;
+        const playerIsHome = (m.home === career.club);
+        const myRow = playerIsHome ? homeRow : awayRow;
+        const oppRow = playerIsHome ? awayRow : homeRow;
+
+        const activePower = career.retired
+          ? (career.postRetire.squadPower || 78)
+          : (((career.attributes["التسديد"] || 70) + (career.attributes["السرعة"] || 70)) / 2);
+        const oppPower = oppRow.strength || 76;
+        const powerDiff = (activePower - oppPower) * 0.012;
+        const winProb = Math.min(0.84, Math.max(0.32, 0.44 + powerDiff + prepBonus));
+        const roll = Math.random();
+
+        let myGoals = 0;
+        let oppGoals = 0;
+        let badgeLabel = "";
+        let rewardText = "";
+
+        if (roll < winProb) {
+          myGoals = 1 + (Math.random() < 0.5 ? 1 : 0);
+          oppGoals = Math.random() < 0.5 ? 0 : 1;
+          if (oppGoals >= myGoals) oppGoals = Math.max(0, myGoals - 1);
+          myRow.pts += 3;
+          career.cash += rewards.win;
+          if (career.retired) career.postRetire.budget += rewards.win;
+          if (!career.retired) earnedXp += 1;
+          career.ratios.coachTrust = Math.min(100, career.ratios.coachTrust + 2);
+          career.ratios.fansTrust = Math.min(100, career.ratios.fansTrust + 2);
+          badgeLabel = "🟢 فوز (+3 نقاط)";
+          rewardText = "مكافأة +$" + rewards.win.toLocaleString();
+          sd.lastOutcomeType = "win";
+        } else if (roll < winProb + 0.25) {
+          myGoals = 1;
+          oppGoals = 1;
+          myRow.pts += 1;
+          oppRow.pts += 1;
+          career.cash += rewards.draw;
+          if (career.retired) career.postRetire.budget += rewards.draw;
+          badgeLabel = "🟡 تعادل (+1 نقطة)";
+          rewardText = "مكافأة +$" + rewards.draw.toLocaleString();
+          sd.lastOutcomeType = "draw";
+        } else {
+          oppGoals = 1 + (Math.random() < 0.4 ? 1 : 0);
+          myGoals = Math.random() < 0.55 ? 0 : 1;
+          if (myGoals >= oppGoals) myGoals = Math.max(0, oppGoals - 1);
+          oppRow.pts += 3;
+          career.cash += rewards.loss;
+          if (career.retired) career.postRetire.budget += rewards.loss;
+          badgeLabel = "🔴 خسارة (0 نقطة)";
+          rewardText = "مكافأة +$" + rewards.loss.toLocaleString();
+          sd.lastOutcomeType = "loss";
+        }
+
+        const scoredByMe = Math.min(myGoals, Math.random() < 0.72 ? 1 : 2);
+        if (scoredByMe > 0) {
+          career.careerGoals += scoredByMe;
+          addGoalToScorerEntry(sd.scorers, career.playerName, "نجمك", career.club, scoredByMe);
+          roundGoalLog.push(career.playerName + " (+" + scoredByMe + ")");
+          if (sd.currentRound % 3 === 0) {
+            addGoalToScorerEntry(sd.cupScorers, career.playerName, "نجمك", career.club, 1);
+          }
+        }
+
+        if (myGoals > 0 && Math.random() < 0.55) {
+          career.careerAssists += 1;
+        }
+
+        updateAfricaAndNationalProgress(sd, sd.lastOutcomeType);
+
+        const oppName = playerIsHome ? m.away : m.home;
+        const finalScore = playerIsHome
+          ? (career.club + " " + myGoals + " - " + oppGoals + " " + oppName)
+          : (oppName + " " + oppGoals + " - " + myGoals + " " + career.club);
+        sd.lastResult = badgeLabel + " • ج" + sd.currentRound + ": " + finalScore + " • " + rewardText + (!career.retired ? (" • +" + earnedXp + " XP") : "");
+      } else {
+        const hStr = homeRow.strength || 76;
+        const aStr = awayRow.strength || 76;
+        const homeAdvantage = (hStr - aStr) * 0.01;
+        const r = Math.random();
+        if (r < Math.min(0.6, Math.max(0.25, 0.42 + homeAdvantage))) {
+          homeRow.pts += 3;
+        } else if (r < 0.7) {
+          homeRow.pts += 1;
+          awayRow.pts += 1;
+        } else {
+          awayRow.pts += 3;
+        }
+      }
+
+      if (Math.random() < 0.65) {
+        const aiCandidates = sd.scorers.filter(function(s) { return !s.isMe; });
+        if (aiCandidates.length > 0) {
+          const pick = aiCandidates[Math.floor(Math.random() * aiCandidates.length)];
+          const gCount = Math.random() < 0.75 ? 1 : 2;
+          pick.goals += gCount;
+          roundGoalLog.push(pick.name + " (+" + gCount + ")");
+        }
+      }
+      if (sd.currentRound % 3 === 0 && Math.random() < 0.55) {
+        const cupCandidates = sd.cupScorers.filter(function(s) { return !s.isMe; });
+        if (cupCandidates.length > 0) {
+          const pickCup = cupCandidates[Math.floor(Math.random() * cupCandidates.length)];
+          pickCup.goals += 1;
+        }
+      }
+    }
+
+    simulateRivalTransfersInRound(sd);
+
+    if (!career.retired) {
+      career.xpPoints += earnedXp;
+    }
+    sd.lastRoundScorers = roundGoalLog;
+
+    if (!playerMatchProcessed) {
+      career.matchesPlayed += 1;
+      career.cash += rewards.draw;
+      if (career.retired) career.postRetire.budget += rewards.draw;
+      sd.lastOutcomeType = "draw";
+      sd.lastResult = "🟡 تعادل (+1 نقطة) • ج" + sd.currentRound + " • مكافأة +$" + rewards.draw.toLocaleString();
+    }
+
+    career.supporterPosts = buildSupporterPostsAfterMatch(career.club, "بعد الجولة " + sd.currentRound);
+    triggerPeriodicMessagesIfDue(sd.currentRound, career.playerName, career.club, sd.divisionName);
+
+    if (career.matchPrepChoice !== "rest") {
+      career.ratios.fitness = Math.max(45, career.ratios.fitness - 6);
+    } else {
+      career.ratios.fitness = 85;
+    }
+    career.matchPrepChoice = null;
+
+    if (sd.currentRound < sd.totalRounds) {
+      sd.currentRound += 1;
+    } else {
+      handleSeasonEndAndOffers();
+    }
+
+    renderAllHub();
+  }
+
+  function evaluateEndOfSeasonAwards(sd, rank) {
+    const sortedScorers = sd.scorers.slice().sort(function(a, b) { return b.goals - a.goals; });
+    const myScorerRow = sortedScorers.find(function(s) { return s.isMe; });
+    const topGoals = sortedScorers[0] ? sortedScorers[0].goals : 0;
+    const wonAwards = [];
+
+    if (myScorerRow && myScorerRow.goals > 0 && myScorerRow.goals >= topGoals) {
+      career.awards.topScorer += 1;
+      wonAwards.push("هداف الدوري");
+    }
+    if (rank === 1) {
+      career.awards.leagueTitle += 1;
+      wonAwards.push("بطولة الدوري");
+    }
+    if (rank <= 2 && sd.divisionIndex >= 2) {
+      career.awards.cupTitle += 1;
+      wonAwards.push("بطولة الكأس");
+    }
+    if (sd.divisionIndex >= 3 && (rank <= 3 || (myScorerRow && myScorerRow.goals >= 6))) {
+      career.awards.bestInEgypt += 1;
+      wonAwards.push("أفضل لاعب في مصر");
+    }
+    if (sd.divisionIndex === DIVISIONS.length - 1 && (rank <= 2 || career.careerGoals >= 12)) {
+      career.awards.bestInAfrica += 1;
+      wonAwards.push("أفضل لاعب في أفريقيا");
+    }
+
+    if (wonAwards.length > 0) {
+      career.awardToast = "🏅 إشعار جائزة جديدة: حققت (" + wonAwards.join(" • ") + ") — راجع قسم الجوائز!";
+    }
+  }
+
+  function computeEndOfSeasonFollowerGain(isPremierNow, justEnteredPremier, prevGain) {
+    if (justEnteredPremier) {
+      return 500000;
+    }
+    if (isPremierNow) {
+      const basePremier = prevGain >= 500000 ? prevGain : 500000;
+      return Math.round(basePremier * 1.2) + 75000;
+    }
+    if (!prevGain || prevGain < 100000) {
+      return 100000;
+    }
+    return Math.round(prevGain * 1.35) + 25000;
+  }
+
+  function handleSeasonEndAndOffers() {
+    const sd = career.seasonData;
+    const sorted = sd.standings.slice().sort(function(a, b) { return b.pts - a.pts; });
+    let rank = 1;
+    for (let i = 0; i < sorted.length; i++) {
+      if (sorted[i].isMe) {
+        rank = i + 1;
+        break;
+      }
+    }
+    evaluateEndOfSeasonAwards(sd, rank);
+
+    const isTopTwo = (rank === 1 || rank === 2);
+    const canPromote = isTopTwo && sd.divisionIndex < DIVISIONS.length - 1;
+    const nextDivIdx = canPromote ? (sd.divisionIndex + 1) : sd.divisionIndex;
+    const isPremierNow = nextDivIdx === DIVISIONS.length - 1;
+    const justEnteredPremier = isPremierNow && !career.reachedPremierNotified;
+
+    if (isPremierNow) {
+      career.reachedPremierNotified = true;
+    }
+
+    const followerGain = computeEndOfSeasonFollowerGain(isPremierNow, justEnteredPremier, career.lastSeasonFollowerGain);
+    career.lastSeasonFollowerGain = followerGain;
+    career.season += 1;
+    career.followers += followerGain;
+    career.popularity += 300;
+    career.contractSignedThisWindow = false;
+
+    if (justEnteredPremier && !career.retired) {
+      career.messages.unshift({
+        id: "premier-stars-" + Date.now(),
+        sender: "نجوم الكرة والمدربون",
+        tag: "وصول الدوري الممتاز",
+        text: "مبروك الوصول للدوري الممتاز يا " + career.playerName + "! نجوم الكرة والمدربون يتحدثون عنك ويدعمونك بقوة في قسم السوشيال ميديا.",
+        unread: true
+      });
+    }
+
+    if (!career.retired) {
+      career.age = Math.min(MAX_AGE, (career.age || MIN_AGE) + 1);
+    }
+    career.ratios.fitness = 95;
+
+    const nextDivName = DIVISIONS[nextDivIdx].name;
+    const sponNext = getSponsorOfferByDivision(nextDivIdx);
+
+    const increasedWeekly = Math.max(DIVISIONS[nextDivIdx].baseWeeklySalary, Math.round((career.weeklySalary || 200) * 1.25) + 100);
+    const nextSal = computeSalaryStructure(increasedWeekly, career.season);
+    career.weeklySalary = nextSal.weekly;
+    career.monthlySalary = nextSal.monthly;
+    career.annualSalary = nextSal.annual;
+    career.seasonBonus = nextSal.seasonBonus;
+    career.cash += nextSal.seasonBonus;
+
+    if (career.retired) {
+      career.postRetire.budget += 25000 + sponNext.value;
+      career.seasonData = buildDivisionSeasonState(nextDivIdx, career.playerName, career.club);
+      recordClubSeason(career.club, nextDivName, career.season, career.age, canPromote ? ("صعود إلى " + nextDivName) : ("موسم جديد في " + nextDivName));
+      career.seasonData.lastOutcomeType = canPromote ? "win" : "draw";
+      career.seasonData.lastResult = canPromote
+        ? ("🎉 صعد فريقك إلى " + nextDivName + "! +" + followerGain.toLocaleString() + " متابع وعقد رعاية +$" + sponNext.value.toLocaleString() + ".")
+        : ("نهاية الموسم في " + nextDivName + " — +" + followerGain.toLocaleString() + " متابع وعقد رعاية +$" + sponNext.value.toLocaleString() + ".");
+      return;
+    }
+
+    if (career.age >= MAX_AGE) {
+      career.retired = true;
+      career.postRetire.clubName = career.club;
+      career.postRetire.budget = Math.max(career.postRetire.budget || 90000, career.cash + 75000);
+      sd.lastOutcomeType = "draw";
+      sd.lastResult = "🏁 بلغت سن 35 عامًا — فُتح قسم «ما بعد الاعتزال» لقيادة الفرق والتعاقدات العالمية.";
+      career.messages.unshift({
+        id: "retire-35-" + Date.now(),
+        sender: "عمر (الوكيل)",
+        tag: "ما بعد الاعتزال",
+        text: "وصلنا لسن 35 عامًا بعد " + (career.season - 1) + " مواسم! قِسم «ما بعد الاعتزال» مفعّل الآن للتدريب وإدارة النادي وشراء النجوم العالميين.",
+        unread: true
+      });
+      return;
+    }
+
+    const rivalTeam = sorted.find(function(row) { return !row.isMe && row.team !== career.club; });
+    const rivalName = rivalTeam ? rivalTeam.team : "نادي بيلا";
+    const higherIdx = Math.min(DIVISIONS.length - 1, sd.divisionIndex + 1);
+    const higherDivName = DIVISIONS[higherIdx].name;
+    const higherTeams = uniqueTeamsList(DIVISIONS[higherIdx].teams, career.club);
+    const higherClubName = higherTeams.find(function(t) { return t !== career.club; }) || "بلدية المحلة";
+
+    const renewWeekly = Math.max(career.weeklySalary, Math.round(career.weeklySalary * 1.15) + 100);
+    const rivalWeekly = Math.max(renewWeekly + 150, Math.round(career.weeklySalary * 1.35) + 250);
+    const higherWeekly = Math.max(rivalWeekly + 250, Math.round(career.weeklySalary * 1.65) + 450);
+
+    const renewSal = computeSalaryStructure(renewWeekly, career.season);
+    const rivalSal = computeSalaryStructure(rivalWeekly, career.season);
+    const higherSal = computeSalaryStructure(higherWeekly, career.season);
+
+    if (canPromote) {
+      career.seasonData = buildDivisionSeasonState(nextDivIdx, career.playerName, career.club);
+      recordClubSeason(career.club, nextDivName, career.season, career.age, "ترقية إلى " + nextDivName);
+      career.seasonData.lastOutcomeType = "win";
+      career.seasonData.lastResult = "🎉 ترقية إلى " + nextDivName + "! +" + followerGain.toLocaleString() + " متابع وبونص موسم +$" + nextSal.seasonBonus.toLocaleString() + ".";
+    } else {
+      career.seasonData = buildDivisionSeasonState(sd.divisionIndex, career.playerName, career.club);
+      recordClubSeason(career.club, sd.divisionName, career.season, career.age, "استمرار في " + sd.divisionName);
+      career.seasonData.lastOutcomeType = "draw";
+      career.seasonData.lastResult = "نهاية الموسم (المركز #" + rank + ") • +" + followerGain.toLocaleString() + " متابع وبونص موسم +$" + nextSal.seasonBonus.toLocaleString() + ".";
+    }
+
+    const batchId = Date.now();
+    career.sponsorOffers.unshift({
+      id: "spon-season-" + batchId,
+      sender: "الراعي الرسمي (" + nextDivName + ")",
+      tag: "عقد رعاية",
+      text: "عقد رعاية بقيمة $" + sponNext.value.toLocaleString() + " وزيادة جماهيرية +" + sponNext.followers.toLocaleString() + " متابع.",
+      actionLabel: "تفعيل عقد الرعاية (+$" + sponNext.value.toLocaleString() + ")",
+      rewardCash: sponNext.value,
+      rewardFollowers: sponNext.followers,
+      handled: false
+    });
+
+    career.contractOffers = [
+      {
+        id: "offer-renew-" + batchId,
+        clubName: career.club,
+        divName: nextDivName,
+        divIndex: nextDivIdx,
+        badge: "تجديد مع ناديك",
+        weeklySalary: renewSal.weekly,
+        monthlySalary: renewSal.monthly,
+        annualSalary: renewSal.annual,
+        signingBonus: renewSal.weekly * 4,
+        offerType: "renew"
+      },
+      {
+        id: "offer-rival-" + batchId,
+        clubName: rivalName,
+        divName: sd.divisionName,
+        divIndex: sd.divisionIndex,
+        badge: "منافس مباشر",
+        weeklySalary: rivalSal.weekly,
+        monthlySalary: rivalSal.monthly,
+        annualSalary: rivalSal.annual,
+        signingBonus: rivalSal.weekly * 5,
+        offerType: "rival"
+      },
+      {
+        id: "offer-higher-" + batchId,
+        clubName: higherClubName,
+        divName: higherDivName,
+        divIndex: higherIdx,
+        badge: "درجة أعلى وطموح أكبر",
+        weeklySalary: higherSal.weekly,
+        monthlySalary: higherSal.monthly,
+        annualSalary: higherSal.annual,
+        signingBonus: higherSal.weekly * 6,
+        offerType: "higher"
+      }
+    ];
+  }
+
+  function signContractOffer(offerId) {
+    if (!career || career.retired || career.contractSignedThisWindow) return;
+    const offer = (career.contractOffers || []).find(function(o) { return o.id === offerId; });
+    if (!offer) return;
+
+    career.contractSignedThisWindow = true;
+    career.contractOffers = [];
+
+    const sal = computeSalaryStructure(offer.weeklySalary, career.season);
+    career.weeklySalary = sal.weekly;
+    career.monthlySalary = sal.monthly;
+    career.annualSalary = sal.annual;
+    career.seasonBonus = sal.seasonBonus;
+    career.cash += (offer.signingBonus || 0);
+    career.followers += 3000;
+    career.popularity += 55;
+
+    const oldClub = career.club;
+    if (offer.offerType === "rival" || offer.offerType === "higher") {
+      career.club = offer.clubName;
+      career.seasonData = buildDivisionSeasonState(offer.divIndex, career.playerName, career.club);
+      career.seasonData.lastOutcomeType = "win";
+      career.seasonData.lastResult = "✍️ وقّعت رسميًا لـ " + career.club + " براتب أسبوعي $" + career.weeklySalary.toLocaleString() + " وشهري $" + career.monthlySalary.toLocaleString() + " وسنوي $" + career.annualSalary.toLocaleString() + ".";
+      recordClubSeason(career.club, DIVISIONS[offer.divIndex].name, career.season, career.age, "تعاقد جديد قادم من " + oldClub);
+      pushWelcomeMessageForClub(career.club, career.weeklySalary, career.season, "ترحيب بالانتقال");
+    } else {
+      career.seasonData.lastOutcomeType = "win";
+      career.seasonData.lastResult = "✍️ جدّدت عقدك مع " + career.club + " براتب أسبوعي $" + career.weeklySalary.toLocaleString() + " وشهري $" + career.monthlySalary.toLocaleString() + " وسنوي $" + career.annualSalary.toLocaleString() + ".";
+      recordClubSeason(career.club, career.seasonData.divisionName, career.season, career.age, "تجديد عقد براتب أعلى");
+      pushWelcomeMessageForClub(career.club, career.weeklySalary, career.season, "ترحيب بالتجديد");
+    }
+
+    career.supporterPosts = buildSupporterPostsAfterMatch(career.club, "ترحيب الجماهير بالتوقيع");
+    renderAllHub();
+  }
+
+  function activateSponsorOffer(sponId) {
+    if (!career || career.retired) return;
+    const sp = (career.sponsorOffers || []).find(function(s) { return s.id === sponId; });
+    if (!sp || sp.handled) return;
+    sp.handled = true;
+    career.cash += (sp.rewardCash || 0);
+    career.followers += (sp.rewardFollowers || 0);
+    career.popularity += 40;
+    renderAllHub();
+  }
+
+  function deleteSponsorOffer(sponId) {
+    if (!career || !Array.isArray(career.sponsorOffers)) return;
+    career.sponsorOffers = career.sponsorOffers.filter(function(s) { return s.id !== sponId; });
+    renderAllHub();
+  }
+
+  function leaveCurrentClub() {
+    if (!career || career.retired) return;
+    const oldClub = career.club;
+    career.club = "نادي حر (بدون نادي)";
+    career.seasonData.lastOutcomeType = "draw";
+    career.seasonData.lastResult = "غادرت " + oldClub + " وأصبحت لاعبًا حرًا.";
+    recordClubSeason(career.club, career.seasonData.divisionName, career.season, career.age, "رحيل عن " + oldClub);
+    renderAllHub();
+  }
+
+  function terminateContract() {
+    if (!career || career.retired) return;
+    const oldClub = career.club;
+    career.club = "فسخ تعاقد — لاعب حر";
+    career.ratios.coachTrust = Math.max(20, career.ratios.coachTrust - 10);
+    career.seasonData.lastOutcomeType = "loss";
+    career.seasonData.lastResult = "تم فسخ التعاقد مع " + oldClub + ".";
+    recordClubSeason(career.club, career.seasonData.divisionName, career.season, career.age, "فسخ تعاقد مع " + oldClub);
+    renderAllHub();
+  }
+
+  function autoTransferToClub() {
+    if (!career || career.retired) return;
+    const divIdx = career.seasonData.divisionIndex;
+    const teams = uniqueTeamsList(DIVISIONS[divIdx].teams, career.club);
+    const candidates = teams.filter(function(t) { return t !== career.club; });
+    const nextClub = candidates.length > 0
+      ? candidates[Math.floor(Math.random() * candidates.length)]
+      : "نادي بيلا";
+
+    const oldClub = career.club;
+    career.club = nextClub;
+    const nextSal = computeSalaryStructure(Math.round((career.weeklySalary || DIVISIONS[divIdx].baseWeeklySalary) * 1.2) + 100, career.season);
+    career.weeklySalary = nextSal.weekly;
+    career.monthlySalary = nextSal.monthly;
+    career.annualSalary = nextSal.annual;
+    career.seasonBonus = nextSal.seasonBonus;
+    career.cash += 1500;
+    career.followers += 2000;
+    career.popularity += 35;
+    career.seasonData = buildDivisionSeasonState(divIdx, career.playerName, career.club);
+    career.seasonData.lastOutcomeType = "win";
+    career.seasonData.lastResult = "🔄 انتقال تلقائي من " + oldClub + " إلى " + career.club + " (+$1,500).";
+    recordClubSeason(career.club, DIVISIONS[divIdx].name, career.season, career.age, "انتقال تلقائي من " + oldClub);
+    pushWelcomeMessageForClub(career.club, career.weeklySalary, career.season, "رسالة ترحيب");
+    career.supporterPosts = buildSupporterPostsAfterMatch(career.club, "استقبال جمهور النادي الجديد");
+    renderAllHub();
+  }
+
+  function retirePlayerCareer() {
+    if (!career || career.retired) return;
+    career.retired = true;
+    career.postRetire.clubName = career.club;
+    career.postRetire.budget = Math.max(career.postRetire.budget || 90000, career.cash + 75000);
+    career.seasonData.lastOutcomeType = "win";
+    career.seasonData.lastResult = "🏁 تم الاعتزال كلاعب وفُتح قسم «ما بعد الاعتزال» لقيادة الفرق والتعاقدات العالمية.";
+    recordClubSeason(career.club, career.seasonData.divisionName, career.season, career.age, "الاعتزال والانتقال لمرحلة ما بعد الاعتزال");
+    renderAllHub();
+    switchMainSection("postRetire");
+  }
+
+  function setPostRetireMode(mode) {
+    if (!career || !career.retired) return;
+    career.postRetire.mode = mode;
+    if (mode === "from_scratch") {
+      const inputEl = document.getElementById("scratchClubInput");
+      const customName = (inputEl && inputEl.value.trim()) ? inputEl.value.trim() : "نادي أسطورة من الصفر";
+      career.postRetire.clubName = customName;
+      career.club = customName;
+      career.seasonData = buildDivisionSeasonState(0, career.playerName, career.club);
+      career.seasonData.lastOutcomeType = "win";
+      career.seasonData.lastResult = "🏗️ بدأت إدارة نادي (" + customName + ") من الصفر في الدرجة الرابعة!";
+      recordClubSeason(career.club, DIVISIONS[0].name, career.season, career.age, "إدارة نادي من الصفر");
+    }
+    renderAllHub();
+  }
+
+  function startCoachingDivision(divIdx) {
+    if (!career || !career.retired) return;
+    const idx = Math.max(0, Math.min(DIVISIONS.length - 1, divIdx));
+    const selectEl = document.getElementById("coachClubSelect");
+    const chosenClub = (selectEl && selectEl.value) ? selectEl.value : ("مدرب " + DIVISIONS[idx].name);
+    career.postRetire.mode = "coaching";
+    career.postRetire.clubName = chosenClub;
+    career.club = chosenClub;
+    career.seasonData = buildDivisionSeasonState(idx, career.playerName, career.club);
+    career.seasonData.lastOutcomeType = "win";
+    career.seasonData.lastResult = "👔 توليت تدريب (" + chosenClub + ") في " + DIVISIONS[idx].name + "!";
+    recordClubSeason(career.club, DIVISIONS[idx].name, career.season, career.age, "تدريب في " + DIVISIONS[idx].name);
+    renderAllHub();
+  }
+
+  function buyWorldStar(starId, category) {
+    if (!career || !career.retired) return;
+    const pool = category === "coach" ? WORLD_COACHES_MARKET : WORLD_PLAYERS_MARKET;
+    const item = pool.find(function(x) { return x.id === starId; });
+    if (!item) return;
+
+    const list = category === "coach" ? career.postRetire.hiredCoaches : career.postRetire.hiredPlayers;
+    if (list.indexOf(item.id) !== -1 || career.postRetire.budget < item.price) return;
+
+    career.postRetire.budget -= item.price;
+    list.push(item.id);
+    career.postRetire.squadPower = Math.min(99, (career.postRetire.squadPower || 76) + item.powerBoost);
+    career.followers += 12000;
+    career.popularity += 150;
+    career.seasonData.lastOutcomeType = "win";
+    career.seasonData.lastResult = "🌟 تعاقد عالمي رسمي مع " + item.name + " لصالح " + career.club + "!";
+    renderAllHub();
+  }
+
+  function claimMilestoneReward(kind) {
+    if (!career || career.retired) return;
+    if (kind === "goals") {
+      const targetGoals = career.goalMilestoneTier * 10;
+      if (career.careerGoals >= targetGoals) {
+        career.cash += 1000;
+        career.popularity += 65;
+        career.goalMilestoneTier += 1;
+        renderAllHub();
+      }
+    } else if (kind === "assists") {
+      const targetAssists = career.assistMilestoneTier * 10;
+      if (career.careerAssists >= targetAssists) {
+        career.cash += 1000;
+        career.popularity += 65;
+        career.assistMilestoneTier += 1;
+        renderAllHub();
+      }
+    }
+  }
+
+  function renderAllHub() {
+    if (!career) return;
+    ensureValidSeasonData();
+    const sd = career.seasonData;
+    const posCfg = POS_CONFIG[career.pos];
+    const posText = posCfg ? posCfg.label : career.pos;
+    const rewards = getMatchRewards();
+
+    document.getElementById("hubPlayerHeader").textContent = career.playerName + " (#" + career.jerseyNumber + ") • " + career.age + " سنة";
+    document.getElementById("hubClubHeader").textContent = sd.divisionName + " • م" + career.season + " • ج" + sd.currentRound + "/" + sd.totalRounds;
+    document.getElementById("hubCashTop").textContent = "$" + career.cash.toLocaleString();
+    document.getElementById("hubMarketTop").textContent = "قيمة: $" + career.marketValue.toLocaleString();
+
+    const toastEl = document.getElementById("awardNotificationBox");
+    if (career.awardToast) {
+      toastEl.classList.remove("hidden");
+      document.getElementById("awardNotificationText").textContent = career.awardToast;
+    } else {
+      toastEl.classList.add("hidden");
+    }
+
+    document.getElementById("retiredBannerBox").classList.toggle("hidden", !career.retired);
+    document.getElementById("mainTab-postRetire").classList.toggle("hidden", !career.retired);
+
+    const isPremier = sd.divisionIndex === DIVISIONS.length - 1;
+    const afBtn = document.getElementById("subTabAfricaBtn");
+    if (afBtn) {
+      afBtn.disabled = !isPremier;
+      if (!isPremier && currentChampSub === "africa") {
+        currentChampSub = "calendar";
+      }
+    }
+
+    document.getElementById("champTierPill").textContent = sd.divisionName + " (" + sd.teamCount + " فريقًا)";
+    document.getElementById("champRoundPill").textContent = "الجولة " + sd.currentRound + " من " + sd.totalRounds;
+
+    const prepStatusEl = document.getElementById("prepStatusLabel");
+    if (career.matchPrepChoice === "train") {
+      prepStatusEl.textContent = "تدريب مفعّل (100%)";
+    } else if (career.matchPrepChoice === "rest") {
+      prepStatusEl.textContent = "راحة مفعّلة • اللياقة 100%";
+    } else {
+      prepStatusEl.textContent = "لم يُفعّل بعد";
+    }
+
+    document.getElementById("btnPrepTrain").disabled = !!career.retired;
+    document.getElementById("btnPrepRest").disabled = !!career.retired;
+
+    const nextM = getMyRoundFixture(sd, sd.currentRound);
+    const btnPlay = document.getElementById("btnPlayRound");
+    btnPlay.disabled = false;
+    document.getElementById("champNextMatchTxt").textContent = "المباراة القادمة: " + nextM.home + " ضد " + nextM.away;
+
+    const resBox = document.getElementById("champLastResultTxt");
+    resBox.classList.remove("res-win", "res-draw", "res-loss");
+    if (sd.lastOutcomeType === "win") resBox.classList.add("res-win");
+    else if (sd.lastOutcomeType === "draw") resBox.classList.add("res-draw");
+    else if (sd.lastOutcomeType === "loss") resBox.classList.add("res-loss");
+    resBox.textContent = sd.lastResult || 'لم تُلعب أي جولة بعد — اضغط "لعب الجولة القادمة" لبدء المنافسة.';
+
+    renderNewsContent();
+    renderPlayerSection(posText);
+    renderChampContent();
+    renderTransfersAndSponsorSection();
+    renderMessagesBadgeAndList();
+    renderAwardsSection();
+    renderSeasonsAndClubs();
+    renderSocial();
+    renderLife();
+    renderCareerSection(posText, rewards);
+    renderPostRetireSection();
+    writeSavedCareer(career);
+  }
+
+  function renderNewsContent() {
+    const list = (career.news && career.news[currentNewsSub]) || [];
+    const box = document.getElementById("newsContentBox");
+    box.innerHTML = list.map(function(item) {
+      return '<div class="news-item"><div class="news-title">' + item.title + '</div><div class="news-body">' + item.body + '</div></div>';
+    }).join("");
+  }
+
+  function renderPlayerSection(posText) {
+    const r = career.ratios;
+    document.getElementById("playerXpCountPill").textContent = (career.xpPoints || 0) + " XP";
+
+    document.getElementById("ratioFitnessTxt").textContent = r.fitness + "%";
+    document.getElementById("ratioFitnessBar").style.width = r.fitness + "%";
+
+    document.getElementById("ratioCoachTxt").textContent = r.coachTrust + "%";
+    document.getElementById("ratioCoachBar").style.width = r.coachTrust + "%";
+
+    document.getElementById("ratioFansTxt").textContent = r.fansTrust + "%";
+    document.getElementById("ratioFansBar").style.width = r.fansTrust + "%";
+
+    document.getElementById("cardPlayerName").textContent = career.playerName;
+    document.getElementById("cardPlayerMeta").textContent = posText + " • " + career.age + " سنة";
+    document.getElementById("cardMarketValueTxt").textContent = "القيمة التسويقية: $" + career.marketValue.toLocaleString() + " • أسبوعي: $" + career.weeklySalary.toLocaleString() + " • سنوي: $" + career.annualSalary.toLocaleString();
+    document.getElementById("cardJerseyNum").textContent = "#" + career.jerseyNumber;
+
+    const canSpendXp = !career.retired && (career.xpPoints || 0) > 0;
+    const attrEntries = Object.entries(career.attributes || {});
+    document.getElementById("playerAttributesGrid").innerHTML = attrEntries.map(function(pair) {
+      const k = pair[0];
+      const v = pair[1];
+      const disabledAttr = (!canSpendXp || v >= 99) ? "disabled" : "";
+      return '<div class="attr-box">' +
+        '<div><span>' + k + '</span> <strong class="attr-val">' + v + '</strong></div>' +
+        '<button type="button" class="btn-xp-plus" ' + disabledAttr + ' onclick="upgradeAttributeWithXp(\'' + k + '\')">+1</button>' +
+        '</div>';
+    }).join("");
+  }
+
+  function renderTransfersAndSponsorSection() {
+    const box = document.getElementById("transfersAndSponsorBox");
+    if (!box || !career) return;
+
+    const offers = career.contractSignedThisWindow ? [] : (career.contractOffers || []);
+    const sponsors = career.sponsorOffers || [];
+
+    const offersHtml = offers.length > 0
+      ? offers.map(function(o) {
+          return '<div class="msg-card">' +
+            '<div class="msg-top"><span class="msg-sender">' + o.clubName + ' (' + o.divName + ')</span><span class="pill">' + o.badge + '</span></div>' +
+            '<div class="msg-text">أسبوعي: <strong>$' + o.weeklySalary.toLocaleString() + '</strong> • شهري: <strong>$' + o.monthlySalary.toLocaleString() + '</strong> • سنوي: <strong>$' + o.annualSalary.toLocaleString() + '</strong> • مكافأة توقيع: <strong>+$' + o.signingBonus.toLocaleString() + '</strong></div>' +
+            '<button type="button" class="btn-gold" ' + (career.retired ? "disabled" : "") + ' onclick="signContractOffer(\'' + o.id + '\')">توقيع العقد الآن</button>' +
+            '</div>';
+        }).join("")
+      : '<div style="font-size:12.5px; color:var(--muted);">' + (career.contractSignedThisWindow ? "تم إغلاق عروض هذا الموسم بعد توقيع عقدك بنجاح." : "تظهر عروض المنافسة بين الأندية في نهاية كل موسم.") + '</div>';
+
+    const sponsorsHtml = sponsors.length > 0
+      ? sponsors.map(function(sp) {
+          return '<div class="msg-card">' +
+            '<div class="msg-top"><span class="msg-sender">' + sp.sender + '</span><span class="pill">' + sp.tag + '</span></div>' +
+            '<div class="msg-text">' + sp.text + '</div>' +
+            '<div class="msg-actions">' +
+            '<button type="button" class="btn-blue" ' + ((sp.handled || career.retired) ? "disabled" : "") + ' onclick="activateSponsorOffer(\'' + sp.id + '\')">' + (sp.handled ? "تم تفعيل الرعاية ✓" : sp.actionLabel) + '</button>' +
+            '<button type="button" class="btn-danger" onclick="deleteSponsorOffer(\'' + sp.id + '\')">🗑️ حذف عقد الرعاية</button>' +
+            '</div>' +
+            '</div>';
+        }).join("")
+      : '<div style="font-size:12.5px; color:var(--muted);">لا توجد عقود رعاية حاليًا.</div>';
+
+    box.innerHTML =
+      '<h3 style="margin:0 0 8px; font-size:15px; color:#fbbf24;">💼 عقدك الحالي وقيمتك التسويقية</h3>' +
+      '<div class="career-kpis">' +
+      '<div class="kpi-box"><div class="kpi-num" style="color:var(--accent);">$' + career.weeklySalary.toLocaleString() + '</div><div class="kpi-lbl">الراتب الأسبوعي</div></div>' +
+      '<div class="kpi-box"><div class="kpi-num" style="color:#c084fc;">$' + career.monthlySalary.toLocaleString() + '</div><div class="kpi-lbl">الراتب الشهري</div></div>' +
+      '<div class="kpi-box"><div class="kpi-num" style="color:#38bdf8;">$' + career.annualSalary.toLocaleString() + '</div><div class="kpi-lbl">الراتب السنوي (بونص +$' + (career.seasonBonus || 0).toLocaleString() + ')</div></div>' +
+      '<div class="kpi-box"><div class="kpi-num">$' + career.marketValue.toLocaleString() + '</div><div class="kpi-lbl">القيمة التسويقية</div></div>' +
+      '</div>' +
+      '<h4 style="margin:10px 0 6px; font-size:13.5px; color:#fbbf24;">🏆 سباق الأندية على التعاقد معك</h4>' +
+      offersHtml +
+      '<h4 style="margin:14px 0 6px; font-size:13.5px; color:#38bdf8;">🤝 عقود الرعاية</h4>' +
+      sponsorsHtml;
+  }
+
+  function renderChampContent() {
+    const box = document.getElementById("champContentBox");
+    const sd = career.seasonData;
+
+    if (currentChampSub === "calendar") {
+      const combined = [];
+      sd.scheduleByRound.forEach(function(roundMatches, idx) {
+        const roundNum = idx + 1;
+        const m = roundMatches.find(function(item) {
+          return item.home === career.club || item.away === career.club;
+        });
+        if (m) {
+          combined.push({
+            round: "الجولة " + roundNum,
+            comp: "الدوري",
+            match: m.home + " vs " + m.away,
+            played: roundNum < sd.currentRound
+          });
+        }
+      });
+
+      if (sd.divisionIndex >= 3) {
+        (sd.africaMatches || []).forEach(function(af) {
+          combined.push({
+            round: "جولة " + af.round,
+            comp: af.comp,
+            match: af.match,
+            played: af.round < sd.currentRound
+          });
+        });
+        (sd.nationalMatches || []).forEach(function(nf) {
+          combined.push({
+            round: "جولة " + nf.round,
+            comp: nf.comp,
+            match: nf.match,
+            played: nf.round < sd.currentRound
+          });
+        });
+      }
+
+      const calTitle = sd.divisionIndex >= 3
+        ? ("تقويم المنافسات الشامل (" + sd.divisionName + " — الدوري + أفريقيا + المنتخب)")
+        : ("تقويم المنافسات (" + sd.divisionName + ")");
+
+      box.innerHTML =
+        '<h3 style="margin:0 0 10px; font-size:14px; color:#fbbf24;">' + calTitle + '</h3>' +
+        '<div class="table-wrap">' +
+        combined.map(function(f) {
+          return '<div class="fixture-row"><div><strong>' + f.match + '</strong> <span class="pill">' + f.comp + '</span><div style="font-size:11px; color:var(--muted);">' + f.round + '</div></div><span class="pill">' + (f.played ? "مُلعبة" : "قادمة") + '</span></div>';
+        }).join("") +
+        '</div>';
+      return;
+    }
+
+    if (currentChampSub === "league") {
+      const sorted = sd.standings.slice().sort(function(a, b) { return b.pts - a.pts; });
+      const promoNote = sd.divisionIndex < DIVISIONS.length - 1
+        ? "المركزان 1 و 2 يتأهلان للدرجة الأعلى"
+        : "بطولة الدوري الممتاز (18 فريقًا)";
+
+      box.innerHTML =
+        '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:6px;">' +
+        '<h3 style="margin:0; font-size:14px; color:#fbbf24;">' + sd.divisionName + ' (' + sorted.length + ' فريقًا)</h3>' +
+        '<span class="pill">' + promoNote + '</span>' +
+        '</div>' +
+        '<div class="table-wrap"><table><thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>نقاط</th></tr></thead><tbody>' +
+        sorted.map(function(row, idx) {
+          const isPromoSpot = sd.divisionIndex < DIVISIONS.length - 1 && idx < 2;
+          const cls = (row.isMe ? "me-row " : "") + (isPromoSpot ? "promo-row" : "");
+          const label = row.isMe ? (row.team + " (فريقي)") : row.team;
+          return '<tr class="' + cls + '"><td>' + (idx + 1) + '</td><td>' + label + '</td><td>' + row.played + '</td><td>' + row.pts + '</td></tr>';
+        }).join("") +
+        '</tbody></table></div>';
+      return;
+    }
+
+    if (currentChampSub === "scorers") {
+      const sortedScorers = sd.scorers.slice().sort(function(a, b) { return b.goals - a.goals; });
+      const lastRoundNote = (sd.lastRoundScorers && sd.lastRoundScorers.length > 0)
+        ? ('<div style="font-size:11.5px; color:var(--accent); margin-bottom:8px;">مسجلو الجولة الأخيرة: ' + sd.lastRoundScorers.join(" • ") + '</div>')
+        : '<div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">بداية الدوري مصفرة (0) — تتحدث الأهداف تلقائيًا مع كل جولة</div>';
+
+      box.innerHTML =
+        '<h3 style="margin:0 0 6px; font-size:15px; color:#fbbf24;">هدافو ' + sd.divisionName + '</h3>' +
+        lastRoundNote +
+        '<div class="table-wrap"><table><thead><tr><th>#</th><th>اللاعب</th><th>الفريق</th><th>أهداف</th></tr></thead><tbody>' +
+        sortedScorers.map(function(s, idx) {
+          return '<tr class="' + (s.isMe ? "me-row" : "") + '"><td>' + (idx + 1) + '</td><td>' + s.name + ' <span style="font-size:10px; color:var(--muted);">(' + s.nationality + ')</span></td><td>' + s.team + '</td><td>' + s.goals + '</td></tr>';
+        }).join("") +
+        '</tbody></table></div>';
+      return;
+    }
+
+    if (currentChampSub === "cup") {
+      const sortedCup = (sd.cupScorers || []).slice().sort(function(a, b) { return b.goals - a.goals; });
+      box.innerHTML =
+        '<h3 style="margin:0 0 10px; font-size:15px; color:#fbbf24;">بطولة الكأس وهدافوها</h3>' +
+        '<div class="news-item"><div class="news-title">الدور الحالي</div><div class="news-body">' + career.cupInfo.stage + '</div></div>' +
+        '<div class="news-item"><div class="news-title">المواجهة القادمة</div><div class="news-body">' + career.cupInfo.nextOpponent + '</div></div>' +
+        '<div class="news-item"><div class="news-title">النظام</div><div class="news-body">' + career.cupInfo.format + '</div></div>' +
+        '<h4 style="margin:12px 0 6px; font-size:13px; color:var(--accent);">هدافو الكأس (مصريون وعرب وأجانب)</h4>' +
+        '<table><thead><tr><th>#</th><th>اللاعب</th><th>الفريق</th><th>أهداف</th></tr></thead><tbody>' +
+        sortedCup.map(function(s, idx) {
+          return '<tr class="' + (s.isMe ? "me-row" : "") + '"><td>' + (idx + 1) + '</td><td>' + s.name + ' <span style="font-size:10px; color:var(--muted);">(' + s.nationality + ')</span></td><td>' + s.team + '</td><td>' + s.goals + '</td></tr>';
+        }).join("") +
+        '</tbody></table>';
+      return;
+    }
+
+    if (currentChampSub === "africa") {
+      if (sd.divisionIndex !== DIVISIONS.length - 1) {
+        box.innerHTML = '<div style="font-size:13px; color:var(--muted);">المنافسات الأفريقية متاحة عند الوصول إلى الدوري الممتاز.</div>';
+        return;
+      }
+      const afSorted = (sd.africaStandings || []).slice().sort(function(a, b) { return b.pts - a.pts; });
+      box.innerHTML =
+        '<h3 style="margin:0 0 8px; font-size:15px; color:#fbbf24;">🌍 المنافسات الأفريقية (الدوري الممتاز)</h3>' +
+        '<button type="button" class="btn-blue" style="margin-bottom:10px;" onclick="playNationalOrAfricaMatch(\'africa\')">⚽ لعب جولة أفريقية مع أندية الممتاز</button>' +
+        '<div class="table-wrap"><table><thead><tr><th>#</th><th>النادي</th><th>لعب</th><th>نقاط</th></tr></thead><tbody>' +
+        afSorted.map(function(row, idx) {
+          const isMine = row.team === career.club || row.isMe;
+          return '<tr class="' + (isMine ? "me-row" : "") + '"><td>' + (idx + 1) + '</td><td>' + row.team + (isMine ? " (فريقي)" : "") + '</td><td>' + row.played + '</td><td>' + row.pts + '</td></tr>';
+        }).join("") +
+        '</tbody></table></div>';
+      return;
+    }
+
+    if (currentChampSub === "national") {
+      const nc = career.nationalCareer;
+      const logHtml = (nc.matchesLog || []).length > 0
+        ? ('<div class="news-item"><div class="news-title">سجل مباريات المنتخب</div>' + nc.matchesLog.map(function(item) { return '<div class="news-body">• ' + item + '</div>'; }).join("") + '</div>')
+        : "";
+      box.innerHTML =
+        '<h3 style="margin:0 0 10px; font-size:15px; color:#fbbf24;">🇪🇬 مسيرة المنتخب (تصفيات أفريقيا وكأس العالم)</h3>' +
+        '<button type="button" class="btn-continue" style="margin-bottom:10px;" onclick="playNationalOrAfricaMatch(\'national\')">⚽ لعب مباراة مع المنتخب (أفريقيا / كأس العالم)</button>' +
+        '<div class="news-item"><div class="news-title">الاستدعاء والمستوى الموسمي</div><div class="news-body">' + nc.stage + (nc.calledUp ? " — تم الانضمام حسب مستواك" : " — ارفع مستواك وأهدافك للانضمام") + '</div></div>' +
+        '<div class="news-item"><div class="news-title">تصفيات أفريقيا</div><div class="news-body">' + nc.afconStatus + '</div></div>' +
+        '<div class="news-item"><div class="news-title">كأس العالم</div><div class="news-body">' + nc.worldCupStatus + '</div></div>' +
+        logHtml +
+        '<div style="margin-top:12px;">' +
+        '<div class="ratio-box"><div class="ratio-head"><span>ثقة مدرب المنتخب</span><span style="color:#38bdf8;">' + nc.coachTrust + '%</span></div><div class="bar-track"><div class="bar-fill" style="width:' + nc.coachTrust + '%; background:#38bdf8;"></div></div></div>' +
+        '<div class="ratio-box"><div class="ratio-head"><span>ثقة جمهور المنتخب</span><span style="color:#c084fc;">' + nc.fansTrust + '%</span></div><div class="bar-track"><div class="bar-fill" style="width:' + nc.fansTrust + '%; background:#c084fc;"></div></div></div>' +
+        '</div>';
+    }
+  }
+
+  function renderAwardsSection() {
+    const box = document.getElementById("awardsSectionBox");
+    const aw = career.awards;
+    box.innerHTML =
+      '<h3 style="margin:0 0 10px; font-size:15px; color:#fbbf24;">🏅 سجل الجوائز والبطولات</h3>' +
+      '<div class="career-kpis">' +
+      '<div class="kpi-box"><div class="kpi-num">' + aw.topScorer + '</div><div class="kpi-lbl">هداف الدوري</div></div>' +
+      '<div class="kpi-box"><div class="kpi-num">' + aw.leagueTitle + '</div><div class="kpi-lbl">بطولة الدوري</div></div>' +
+      '<div class="kpi-box"><div class="kpi-num">' + aw.cupTitle + '</div><div class="kpi-lbl">بطولة الكأس</div></div>' +
+      '<div class="kpi-box"><div class="kpi-num">' + aw.bestInEgypt + '</div><div class="kpi-lbl">أفضل لاعب في مصر</div></div>' +
+      '<div class="kpi-box" style="grid-column: span 2;"><div class="kpi-num">' + aw.bestInAfrica + '</div><div class="kpi-lbl">أفضل لاعب في أفريقيا</div></div>' +
+      '</div>';
+  }
+
+  function renderMessagesBadgeAndList() {
+    const msgs = career.messages || [];
+    let unreadCount = 0;
+    for (let i = 0; i < msgs.length; i++) {
+      if (msgs[i].unread) unreadCount += 1;
+    }
+
+    const badgeEl = document.getElementById("msgTabBadge");
+    if (unreadCount > 0) {
+      badgeEl.classList.remove("hidden");
+      badgeEl.textContent = String(unreadCount);
+    } else {
+      badgeEl.classList.add("hidden");
+    }
+
+    const box = document.getElementById("messagesBox");
+    if (msgs.length === 0) {
+      box.innerHTML = '<h3 style="margin:0 0 10px; font-size:15px; color:#fbbf24;">صندوق الرسائل</h3><div style="font-size:13px; color:var(--muted);">لا توجد رسائل حاليًا.</div>';
+      return;
+    }
+
+    box.innerHTML = '<h3 style="margin:0 0 10px; font-size:15px; color:#fbbf24;">صندوق الرسائل</h3>' +
+      msgs.map(function(m) {
+        const showRedFlag = !!m.unread;
+        const flagHtml = showRedFlag ? '<span class="red-badge">رسالة جديدة</span>' : "";
+        const deleteBtn = '<button type="button" class="btn-danger" onclick="deleteMessage(\'' + m.id + '\')">🗑️ حذف الرسالة</button>';
+        return '<div class="msg-card ' + (showRedFlag ? "unread-msg" : "") + '">' +
+          '<div class="msg-top"><span class="msg-sender">' + m.sender + '</span><div style="display:flex; gap:6px; align-items:center;">' + flagHtml + '<span class="pill">' + m.tag + '</span></div></div>' +
+          '<div class="msg-text">' + m.text + '</div>' +
+          '<div class="msg-actions">' + deleteBtn + '</div>' +
+          '</div>';
+      }).join("");
+  }
+
+  function deleteMessage(msgId) {
+    if (!career || !Array.isArray(career.messages)) return;
+    career.messages = career.messages.filter(function(m) { return m.id !== msgId; });
+    renderAllHub();
+  }
+
+  function renderSeasonsAndClubs() {
+    const box = document.getElementById("seasonsAndClubsBox");
+    const history = career.clubHistory || [];
+    const playedSeasonsCount = Math.max(1, career.season - (career.retired ? 1 : 0));
+
+    box.innerHTML =
+      '<h3 style="margin:0 0 10px; font-size:15px; color:#fbbf24;">المواسم ومسيرتي مع الأندية</h3>' +
+      '<div class="career-kpis">' +
+      '<div class="kpi-box"><div class="kpi-num">' + career.age + ' / ' + MAX_AGE + '</div><div class="kpi-lbl">العمر الحالي (الاعتزال 35)</div></div>' +
+      '<div class="kpi-box"><div class="kpi-num">' + playedSeasonsCount + '</div><div class="kpi-lbl">عدد المواسم (آخر زيادة: +' + (career.lastSeasonFollowerGain || 100000).toLocaleString() + ')</div></div>' +
+      '</div>' +
+      '<div>' +
+      history.map(function(item) {
+        return '<div class="club-history-row">' +
+          '<div>' +
+          '<div style="font-size:13px; font-weight:800; color:var(--accent);">' + item.club + '</div>' +
+          '<div style="font-size:11px; color:var(--muted);">' + item.divisionName + ' • العمر ' + item.startAge + '–' + item.lastAge + ' سنة • ' + (item.note || "") + '</div>' +
+          '</div>' +
+          '<span class="pill">' + item.seasonsCount + ' موسم</span>' +
+          '</div>';
+      }).join("") +
+      '</div>';
+  }
+
+  function renderPostRetireSection() {
+    const box = document.getElementById("postRetirementBox");
+    if (!box || !career || !career.retired) return;
+    const pr = career.postRetire;
+    const divTeams = uniqueTeamsList(DIVISIONS[0].teams, career.club).filter(function(t) { return t !== career.club; });
+
+    const playerRows = WORLD_PLAYERS_MARKET.map(function(wp) {
+      const owned = pr.hiredPlayers.indexOf(wp.id) !== -1;
+      const canAfford = pr.budget >= wp.price;
+      return '<div class="life-item">' +
+        '<div><div class="life-title">⭐ ' + wp.name + ' <span class="pill">+' + wp.powerBoost + ' قوة</span></div>' +
+        '<div class="life-sub">' + wp.role + '</div></div>' +
+        '<button type="button" class="btn-gold" style="width:auto; min-width:104px;" ' + (owned || !canAfford ? "disabled" : "") + ' onclick="buyWorldStar(\'' + wp.id + '\', \'player\')">' + (owned ? "تم التعاقد ✓" : ("$" + wp.price.toLocaleString())) + '</button>' +
+        '</div>';
+    }).join("");
+
+    const coachRows = WORLD_COACHES_MARKET.map(function(wc) {
+      const owned = pr.hiredCoaches.indexOf(wc.id) !== -1;
+      const canAfford = pr.budget >= wc.price;
+      return '<div class="life-item">' +
+        '<div><div class="life-title">📋 ' + wc.name + ' <span class="pill">+' + wc.powerBoost + ' قوة</span></div>' +
+        '<div class="life-sub">' + wc.role + '</div></div>' +
+        '<button type="button" class="btn-blue" style="width:auto; min-width:104px;" ' + (owned || !canAfford ? "disabled" : "") + ' onclick="buyWorldStar(\'' + wc.id + '\', \'coach\')">' + (owned ? "تم التعاقد ✓" : ("$" + wc.price.toLocaleString())) + '</button>' +
+        '</div>';
+    }).join("");
+
+    box.innerHTML =
+      '<h3 style="margin:0 0 8px; font-size:16px; color:#fbbf24;">👔 ما بعد الاعتزال</h3>' +
+      '<div class="career-kpis">' +
+      '<div class="kpi-box"><div class="kpi-num" style="color:var(--accent);">$' + pr.budget.toLocaleString() + '</div><div class="kpi-lbl">ميزانية الإدارة الخاصة</div></div>' +
+      '<div class="kpi-box"><div class="kpi-num">' + pr.squadPower + '</div><div class="kpi-lbl">قوة الفريق الحالية</div></div>' +
+      '</div>' +
+      '<div class="news-item"><div class="news-title">نشاط سوق المنافسين</div><div class="news-body">' + (pr.lastTransferNews || "الفرق المنافسة قوية وتجري صفقات مستمرة.") + '</div></div>' +
+      '<div style="margin-top:12px;"><label for="coachClubSelect">تدريب فريق من الدرجة الرابعة حتى الدوري الممتاز</label>' +
+      '<select id="coachClubSelect">' + divTeams.map(function(t) { return '<option value="' + t + '">' + t + '</option>'; }).join("") + '</select>' +
+      '<button type="button" class="btn-continue" onclick="startCoachingDivision(0)">بدء التدريب من الدرجة الرابعة</button></div>' +
+      '<div style="margin-top:14px;"><label for="scratchClubInput">إدارة نادي من الصفر</label>' +
+      '<input id="scratchClubInput" type="text" placeholder="اسم النادي الجديد..." value="' + (pr.mode === "from_scratch" ? career.club : "نادي الأسطورة") + '" />' +
+      '<button type="button" class="btn-purple" onclick="setPostRetireMode(\'from_scratch\')">تأسيس وإدارة نادي من الصفر</button></div>' +
+      '<h4 style="margin:14px 0 6px; font-size:13px; color:#fbbf24;">التعاقد مع أشهر اللاعبين العالميين</h4>' + playerRows +
+      '<h4 style="margin:14px 0 6px; font-size:13px; color:#38bdf8;">التعاقد مع أشهر المدربين العالميين</h4>' + coachRows;
+  }
+
+  function pickPresetPost(index) {
+    const text = PRESET_SOCIAL_POSTS[index];
+    if (!text) return;
+    const inputEl = document.getElementById("socialPostInput");
+    const tag = formatHashtagName(career.playerName);
+    inputEl.value = text + " " + tag;
+  }
+
+  function computeEngagementFromFollowers(followers, postIndex) {
+    const f = Math.max(0, followers || 0);
+    const likes = Math.floor(f * 0.42) + (postIndex + 1) * 1450;
+    const commentsCount = Math.max(3, Math.floor(f / 2200) + (postIndex + 1) * 6);
+    return { likes: likes, commentsCount: commentsCount };
+  }
+
+  function renderSocial() {
+    const tag = formatHashtagName(career.playerName);
+    document.getElementById("socialHashtag").textContent = tag;
+    document.getElementById("socialFollowersPill").textContent = career.followers.toLocaleString() + " متابع";
+
+    const presetListEl = document.getElementById("presetPostsList");
+    presetListEl.innerHTML = PRESET_SOCIAL_POSTS.map(function(txt, idx) {
+      return '<div class="preset-post-item"><span style="flex:1; line-height:1.4;">' + txt + '</span><button type="button" class="btn-blue" style="width:auto; padding:6px 10px; font-size:11px; white-space:nowrap;" onclick="pickPresetPost(' + idx + ')">اختيار</button></div>';
+    }).join("");
+
+    const posts = career.posts || [];
+    const myPostsHtml = posts.map(function(p, idx) {
+      const eng = computeEngagementFromFollowers(career.followers, posts.length - 1 - idx);
+      const displayLikes = Math.max(p.likes || 0, eng.likes);
+      const displayComments = Math.max((p.comments || []).length, eng.commentsCount);
+      return '<div class="post-card">' +
+        '<div class="post-meta"><strong>' + career.playerName + '</strong><span>' + p.time + '</span></div>' +
+        '<div class="post-body">' + p.text + '</div>' +
+        '<div class="post-stats"><span>❤️ ' + displayLikes.toLocaleString() + ' لايك</span><span>💬 ' + displayComments.toLocaleString() + ' تعليق</span><span>🚀 تفاعل عالٍ</span></div>' +
+        '<div class="comment-box">' + (p.comments || []).map(function(c) { return '<div>• ' + c + '</div>'; }).join("") + '</div>' +
+        '</div>';
+    }).join("");
+
+    const supporters = (career.supporterPosts || []).slice(0, 5);
+    const supportersHtml = supporters.map(function(sp) {
+      return '<div class="post-card">' +
+        '<div class="post-meta"><strong style="color:#38bdf8;">' + sp.author + '</strong><span>' + sp.time + '</span></div>' +
+        '<div class="post-body">' + sp.text + '</div>' +
+        '<div class="post-stats"><span>❤️ ' + (sp.likes || 1200).toLocaleString() + ' لايك</span><span>💬 ' + (sp.comments || []).length + ' تعليق</span><span>📣 دعم الجماهير</span></div>' +
+        '<div class="comment-box">' + (sp.comments || []).map(function(c) { return '<div>• ' + c + '</div>'; }).join("") + '</div>' +
+        '</div>';
+    }).join("");
+
+    const isPremierNow = career.seasonData && career.seasonData.divisionIndex === DIVISIONS.length - 1;
+    const starsHtml = isPremierNow
+      ? PREMIER_STARS_SUPPORT_POSTS.map(function(st) {
+          const boostedLikes = st.likes + Math.floor(career.followers * 0.12);
+          return '<div class="post-card">' +
+            '<div class="post-meta"><strong style="color:#fbbf24;">' + st.author + '</strong><span>' + st.time + '</span></div>' +
+            '<div class="post-body">' + st.text + '</div>' +
+            '<div class="post-stats"><span>❤️ ' + boostedLikes.toLocaleString() + ' لايك</span><span>💬 ' + (st.comments.length * 160).toLocaleString() + ' تعليق</span><span>🌟 نجوم الدوري الممتاز</span></div>' +
+            '<div class="comment-box">' + st.comments.map(function(c) { return '<div>• ' + c + '</div>'; }).join("") + '</div>' +
+            '</div>';
+        }).join("")
+      : '<div style="font-size:12.5px; color:var(--muted);">يبدأ حديث النجوم الكبار ودعمهم العلني عنك فور وصولك إلى الدوري الممتاز.</div>';
+
+    const feedBox = document.getElementById("socialFeedBox");
+    feedBox.innerHTML =
+      '<h3 style="margin:0 0 10px; font-size:15px; color:#fbbf24;">منشوراتي</h3>' +
+      myPostsHtml +
+      '<h3 style="margin:14px 0 10px; font-size:15px; color:#38bdf8;">منشورات الداعمين والرابطة (حد أقصى 5 — تتحدث بعد كل مباراة)</h3>' +
+      supportersHtml +
+      '<h3 style="margin:14px 0 10px; font-size:15px; color:#fbbf24;">حديث ودعم النجوم (الدوري الممتاز)</h3>' +
+      starsHtml;
+  }
+
+  function publishSocialPost() {
+    const inputEl = document.getElementById("socialPostInput");
+    const tag = formatHashtagName(career.playerName);
+    const rawText = inputEl.value.trim();
+    const finalText = rawText
+      ? (rawText.indexOf("#") !== -1 ? rawText : (rawText + " " + tag))
+      : (PRESET_SOCIAL_POSTS[0] + " " + tag);
+
+    const postNumber = (career.posts ? career.posts.length : 0) + 1;
+    career.followers += 1800 * postNumber;
+    career.popularity += 45;
+    career.ratios.fansTrust = Math.min(100, career.ratios.fansTrust + 3);
+
+    const eng = computeEngagementFromFollowers(career.followers, postNumber);
+    const sampleComments = [
+      FAN_COMMENTS_POOL[postNumber % FAN_COMMENTS_POOL.length],
+      FAN_COMMENTS_POOL[(postNumber + 1) % FAN_COMMENTS_POOL.length],
+      FAN_COMMENTS_POOL[(postNumber + 2) % FAN_COMMENTS_POOL.length]
+    ];
+
+    career.posts.unshift({
+      id: "p-" + Date.now(),
+      time: "الآن",
+      text: finalText,
+      likes: eng.likes,
+      comments: sampleComments
+    });
+
+    inputEl.value = "";
+    renderAllHub();
+  }
+
+  function renderLife() {
+    document.getElementById("lifeCashVal").textContent = career.cash.toLocaleString();
+    document.getElementById("lifePopularityVal").textContent = career.popularity.toLocaleString();
+    document.getElementById("lifeFollowersVal").textContent = career.followers.toLocaleString();
+
+    const listEl = document.getElementById("lifeShopList");
+    listEl.innerHTML = LIFE_ITEMS.map(function(item) {
+      const owned = (career.ownedLife || []).indexOf(item.id) !== -1;
+      const canAfford = career.cash >= item.price;
+      const btnLabel = owned ? "مملوك ✓" : ("$" + item.price.toLocaleString());
+      return '<div class="life-item">' +
+        '<div><div class="life-title">' + item.name + ' <span class="pill">' + item.type + '</span></div>' +
+        '<div class="life-sub">+' + item.pop + ' شعبية • +' + item.followers.toLocaleString() + ' متابع</div></div>' +
+        '<button type="button" class="btn-purple" style="width:auto; min-width:108px;" ' + (owned || !canAfford ? "disabled" : "") + ' onclick="buyLifeItem(\'' + item.id + '\')">' + btnLabel + '</button>' +
+        '</div>';
+    }).join("");
+  }
+
+  function buyLifeItem(itemId) {
+    const item = LIFE_ITEMS.find(function(i) { return i.id === itemId; });
+    if (!item || career.ownedLife.indexOf(itemId) !== -1 || career.cash < item.price) return;
+
+    career.cash -= item.price;
+    career.ownedLife.push(itemId);
+    career.popularity += item.pop;
+    career.followers += item.followers;
+    career.ratios.fansTrust = Math.min(100, career.ratios.fansTrust + Math.max(2, Math.round(item.pop / 120)));
+    renderAllHub();
+  }
+
+  function renderCareerSection(posText) {
+    const box = document.getElementById("careerOverviewBox");
+    const goalTarget = (career.goalMilestoneTier || 1) * 10;
+    const assistTarget = (career.assistMilestoneTier || 1) * 10;
+
+    const canClaimGoals = !career.retired && career.careerGoals >= goalTarget;
+    const canClaimAssists = !career.retired && career.careerAssists >= assistTarget;
+
+    const goalBtnText = canClaimGoals ? "استلم $1,000" : ("باقي " + Math.max(0, goalTarget - career.careerGoals));
+    const assistBtnText = canClaimAssists ? "استلم $1,000" : ("باقي " + Math.max(0, assistTarget - career.careerAssists));
+
+    const dis = career.retired ? "disabled" : "";
+
+    box.innerHTML =
+      '<h3 style="margin:0 0 10px; font-size:15px; color:#fbbf24;">سجل مسيرتي وإدارة التعاقد</h3>' +
+      '<div class="career-kpis">' +
+      '<div class="kpi-box"><div class="kpi-num">' + career.age + ' سنة</div><div class="kpi-lbl">العمر (17 ← 35)</div></div>' +
+      '<div class="kpi-box"><div class="kpi-num">م' + career.season + '</div><div class="kpi-lbl">الموسم الحالي</div></div>' +
+      '<div class="kpi-box"><div class="kpi-num">$' + career.marketValue.toLocaleString() + '</div><div class="kpi-lbl">القيمة التسويقية</div></div>' +
+      '<div class="kpi-box"><div class="kpi-num">$' + career.weeklySalary.toLocaleString() + '</div><div class="kpi-lbl">الراتب الأسبوعي</div></div>' +
+      '<div class="kpi-box"><div class="kpi-num">$' + career.monthlySalary.toLocaleString() + '</div><div class="kpi-lbl">الراتب الشهري</div></div>' +
+      '<div class="kpi-box"><div class="kpi-num">$' + career.annualSalary.toLocaleString() + '</div><div class="kpi-lbl">الراتب السنوي</div></div>' +
+      '<div class="kpi-box"><div class="kpi-num">' + career.careerGoals + '</div><div class="kpi-lbl">إجمالي الأهداف</div></div>' +
+      '<div class="kpi-box"><div class="kpi-num">' + career.careerAssists + '</div><div class="kpi-lbl">إجمالي الأسيستات</div></div>' +
+      '</div>' +
+      '<div class="news-item"><div class="news-title">النادي والمركز الحالي</div><div class="news-body">' + career.club + ' • ' + career.seasonData.divisionName + ' (' + posText + ')</div></div>' +
+      '<h4 style="margin:12px 0 8px; font-size:13px; color:#38bdf8;">قرارات المسيرة والتعاقد</h4>' +
+      '<div class="grid-2" style="gap:8px; margin-bottom:12px;">' +
+      '<button type="button" class="btn-blue" ' + dis + ' onclick="autoTransferToClub()">🔄 انتقال تلقائي لنادي</button>' +
+      '<button type="button" class="btn-gold" ' + dis + ' onclick="leaveCurrentClub()">🚪 الرحيل عن النادي</button>' +
+      '<button type="button" class="btn-purple" ' + dis + ' onclick="terminateContract()">📄 فسخ التعاقد</button>' +
+      '<button type="button" class="btn-danger" ' + dis + ' onclick="retirePlayerCareer()">🏁 الاعتزال</button>' +
+      '</div>' +
+      '<h4 style="margin:12px 0 8px; font-size:13px; color:var(--accent);">جوائز الإنجاز المالي المتجددة (كل 10)</h4>' +
+      '<div class="milestone-card"><div><div style="font-size:13px; font-weight:800;">⚽ جائزة كل 10 أهداف (' + career.careerGoals + '/' + goalTarget + ')</div><div style="font-size:11px; color:var(--muted);">مكافأة متجددة +$1,000 عند بلوغ ' + goalTarget + ' هدفًا</div></div><button type="button" class="btn-gold" style="width:auto; min-width:110px;" ' + (canClaimGoals ? "" : "disabled") + ' onclick="claimMilestoneReward(\'goals\')">' + goalBtnText + '</button></div>' +
+      '<div class="milestone-card"><div><div style="font-size:13px; font-weight:800;">🎯 جائزة كل 10 أسيستات (' + career.careerAssists + '/' + assistTarget + ')</div><div style="font-size:11px; color:var(--muted);">مكافأة متجددة +$1,000 عند بلوغ ' + assistTarget + ' أسيست</div></div><button type="button" class="btn-gold" style="width:auto; min-width:110px;" ' + (canClaimAssists ? "" : "disabled") + ' onclick="claimMilestoneReward(\'assists\')">' + assistBtnText + '</button></div>';
+  }
+
+  function initAppSafely() {
+    refreshStartInterface();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAppSafely);
+  } else {
+    initAppSafely();
+  }
+</script>
+</body>
+</html>
